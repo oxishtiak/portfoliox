@@ -503,10 +503,87 @@
          /* Mobile nav hidden */
          @media (max-width: 768px) {
             .desktop-nav {
-               display: none;
+               display: none !important;
+               visibility: hidden !important;
+               width: 0 !important;
+               overflow: hidden !important;
+            }
+            .mobile-nav-toggle {
+               display: inline-flex !important;
+            }
+            .nav .btn-hire,
+            nav .btn-hire {
+               display: none !important;
             }
             .fx-ball {
                opacity: 0.28;
+            }
+         }
+
+         .mobile-nav-toggle {
+            width: 3rem;
+            height: 3rem;
+         }
+
+         .mobile-nav-icon {
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.28rem;
+            width: 1.25rem;
+            height: 1rem;
+         }
+
+         .mobile-nav-icon span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            border-radius: 9999px;
+            background: currentColor;
+            transform-origin: center;
+            transition:
+               transform 220ms ease,
+               opacity 180ms ease,
+               width 220ms ease;
+         }
+
+         .mobile-nav-toggle.is-open .mobile-nav-icon span:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+         }
+
+         .mobile-nav-toggle.is-open .mobile-nav-icon span:nth-child(2) {
+            opacity: 0;
+            width: 0;
+         }
+
+         .mobile-nav-toggle.is-open .mobile-nav-icon span:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+         }
+
+         .mobile-nav-panel {
+            display: flex;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            pointer-events: none;
+            transform: translateY(-8px);
+            transition:
+               max-height 280ms ease,
+               opacity 220ms ease,
+               transform 220ms ease;
+         }
+
+         .mobile-nav-panel.is-open {
+            max-height: 26rem;
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+         }
+
+         @media (min-width: 769px) {
+            .mobile-nav-toggle,
+            .mobile-nav-panel {
+               display: none !important;
             }
          }
       </style>
@@ -523,53 +600,115 @@
 
       <!-- ===== NAVBAR ===== -->
       <nav
-         class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4"
+         class="fixed top-0 left-0 right-0 z-50 px-6 py-4"
          style="
             background: rgba(10, 10, 20, 0.85);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
          "
       >
-         <a href="#home" class="nav-logo text-brand-pink font-bold text-lg"
-            >&lt;Ishtiak /&gt;</a
-         >
+         <div class="flex items-center justify-between gap-4">
+            <a href="#home" class="nav-logo text-brand-pink font-bold text-lg"
+               >&lt;Ishtiak /&gt;</a
+            >
+
+            <div
+               class="desktop-nav flex items-center gap-1 text-sm text-slate-300"
+            >
+               <a href="#home" class="nav-active">Home</a>
+               <a
+                  href="#about"
+                  class="px-4 py-2 rounded-full hover:text-white transition-colors"
+                  >About Me</a
+               >
+               <a
+                  href="#skills"
+                  class="px-4 py-2 rounded-full hover:text-white transition-colors"
+                  >Skills &amp; Tools</a
+               >
+               <a
+                  href="#experience"
+                  class="px-4 py-2 rounded-full hover:text-white transition-colors"
+                  >Experience</a
+               >
+               <a
+                  href="#projects"
+                  class="px-4 py-2 rounded-full hover:text-white transition-colors"
+                  >Featured Projects</a
+               >
+               <a
+                  href="#education"
+                  class="px-4 py-2 rounded-full hover:text-white transition-colors"
+                  >Education</a
+               >
+            </div>
+
+            <div class="flex items-center gap-3">
+               <a href="#contact" class="btn-hire hidden md:inline-flex"
+                  >Get In Touch</a
+               >
+               <button
+                  type="button"
+                  id="mobile-nav-toggle"
+                  class="mobile-nav-toggle items-center justify-center rounded-full border border-white/10 bg-white/5 p-3 text-white transition hover:border-brand-pink/60 hover:bg-white/10 md:hidden"
+                  aria-controls="mobile-nav-panel"
+                  aria-expanded="false"
+                  aria-label="Open navigation menu"
+               >
+                  <span class="sr-only">Open menu</span>
+                  <span class="mobile-nav-icon" aria-hidden="true">
+                     <span></span>
+                     <span></span>
+                     <span></span>
+                  </span>
+               </button>
+            </div>
+         </div>
+
          <div
-            class="desktop-nav flex items-center gap-1 text-sm text-slate-300"
+            id="mobile-nav-panel"
+            class="mobile-nav-panel mt-4 flex-col gap-2 rounded-2xl border border-white/10 bg-[#0f1123]/95 p-3 text-sm text-slate-200 shadow-2xl backdrop-blur-md md:hidden"
          >
-            <a href="#home" class="nav-active">Home</a>
+            <a href="#home" class="nav-active block px-4 py-3 text-center"
+               >Home</a
+            >
             <a
                href="#about"
-               class="px-4 py-2 rounded-full hover:text-white transition-colors"
+               class="block rounded-full px-4 py-3 text-center hover:text-white transition-colors"
                >About Me</a
             >
             <a
                href="#skills"
-               class="px-4 py-2 rounded-full hover:text-white transition-colors"
+               class="block rounded-full px-4 py-3 text-center hover:text-white transition-colors"
                >Skills &amp; Tools</a
             >
             <a
                href="#experience"
-               class="px-4 py-2 rounded-full hover:text-white transition-colors"
+               class="block rounded-full px-4 py-3 text-center hover:text-white transition-colors"
                >Experience</a
             >
             <a
                href="#projects"
-               class="px-4 py-2 rounded-full hover:text-white transition-colors"
+               class="block rounded-full px-4 py-3 text-center hover:text-white transition-colors"
                >Featured Projects</a
             >
             <a
                href="#education"
-               class="px-4 py-2 rounded-full hover:text-white transition-colors"
+               class="block rounded-full px-4 py-3 text-center hover:text-white transition-colors"
                >Education</a
             >
+            <a
+               href="#contact"
+               class="block rounded-full bg-brand-pink px-4 py-3 text-center font-semibold text-white transition hover:opacity-90"
+               >Get In Touch</a
+            >
          </div>
-         <a href="#contact" class="btn-hire">Get In Touch</a>
       </nav>
 
       <!-- ===== HERO ===== -->
       <section
          id="home"
-         class="hero-bg min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16"
+         class="hero-bg min-h-screen flex flex-col items-center justify-start md:justify-center text-center px-6 pt-36 sm:pt-32 md:pt-24 pb-16"
       >
          <div class="avail-badge mb-8">
             <span
@@ -2113,6 +2252,70 @@
          const sections = document.querySelectorAll("section[id]");
          const contactForm = document.getElementById("contact-form");
          const cursorOrb = document.getElementById("cursor-orb");
+         const mobileNavToggle = document.getElementById("mobile-nav-toggle");
+         const mobileNavPanel = document.getElementById("mobile-nav-panel");
+         const mobileNavBars = mobileNavToggle
+            ? mobileNavToggle.querySelectorAll(".mobile-nav-icon span")
+            : [];
+
+         const setMobileNavIconState = (isOpen) => {
+            if (mobileNavBars.length < 3) return;
+
+            mobileNavBars[0].style.transform = isOpen
+               ? "translateY(6px) rotate(45deg)"
+               : "";
+            mobileNavBars[1].style.opacity = isOpen ? "0" : "1";
+            mobileNavBars[1].style.width = isOpen ? "0" : "100%";
+            mobileNavBars[2].style.transform = isOpen
+               ? "translateY(-6px) rotate(-45deg)"
+               : "";
+         };
+
+         const setMobileNavState = (isOpen) => {
+            if (!mobileNavToggle || !mobileNavPanel) return;
+            mobileNavPanel.classList.toggle("is-open", isOpen);
+            mobileNavToggle.classList.toggle("is-open", isOpen);
+            setMobileNavIconState(isOpen);
+            mobileNavToggle.setAttribute("aria-expanded", String(isOpen));
+            mobileNavToggle.setAttribute(
+               "aria-label",
+               isOpen ? "Close navigation menu" : "Open navigation menu",
+            );
+
+            if (isOpen) {
+               mobileNavPanel.style.maxHeight = `${mobileNavPanel.scrollHeight}px`;
+               mobileNavPanel.style.opacity = "1";
+               mobileNavPanel.style.pointerEvents = "auto";
+               mobileNavPanel.style.transform = "translateY(0)";
+            } else {
+               mobileNavPanel.style.maxHeight = "0px";
+               mobileNavPanel.style.opacity = "0";
+               mobileNavPanel.style.pointerEvents = "none";
+               mobileNavPanel.style.transform = "translateY(-8px)";
+            }
+         };
+
+         const closeMobileNav = () => {
+            setMobileNavState(false);
+         };
+
+         if (mobileNavToggle && mobileNavPanel) {
+            mobileNavToggle.addEventListener("click", () => {
+               const isOpen = mobileNavPanel.classList.contains("is-open");
+               setMobileNavState(!isOpen);
+            });
+
+            mobileNavPanel.querySelectorAll('a[href^="#"]').forEach((link) => {
+               link.addEventListener("click", closeMobileNav);
+            });
+         }
+
+         window.addEventListener("resize", () => {
+            if (window.innerWidth >= 769) closeMobileNav();
+            else if (mobileNavPanel.classList.contains("is-open")) {
+               mobileNavPanel.style.maxHeight = `${mobileNavPanel.scrollHeight}px`;
+            }
+         });
 
          window.addEventListener("scroll", () => {
             let current = "";
@@ -2126,6 +2329,13 @@
                   link.classList.add("nav-active");
                }
             });
+
+            if (
+               mobileNavPanel &&
+               mobileNavPanel.classList.contains("is-open")
+            ) {
+               closeMobileNav();
+            }
          });
 
          if (window.matchMedia("(pointer: fine)").matches && cursorOrb) {
