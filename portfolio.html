@@ -1,0 +1,2190 @@
+<!doctype html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Ishtiak Ahmed Sabbir | Portfolio</title>
+      <script src="https://cdn.tailwindcss.com"></script>
+      <script>
+         tailwind.config = {
+            theme: {
+               extend: {
+                  colors: {
+                     brand: {
+                        pink: "#e91e8c",
+                        purple: "#7c3aed",
+                        dark: "#0a0a14",
+                        card: "#0f1123",
+                        cardAlt: "#131629",
+                     },
+                  },
+                  fontFamily: {
+                     sans: ["Inter", "system-ui", "sans-serif"],
+                  },
+               },
+            },
+         };
+      </script>
+      <link
+         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+         rel="stylesheet"
+      />
+      <style>
+         :root {
+            --site-cursor-size: 54px;
+         }
+
+         html {
+            scroll-behavior: smooth;
+         }
+         body {
+            background-color: #0a0a14;
+            color: #e2e8f0;
+            font-family: "Inter", sans-serif;
+            position: relative;
+            overflow-x: hidden;
+         }
+
+         @media (pointer: fine) {
+            body,
+            a,
+            button,
+            input,
+            textarea,
+            select,
+            label,
+            .icon-btn,
+            .btn-primary,
+            .btn-hire,
+            .btn-outline,
+            .arrow-btn,
+            .skill-tag {
+               cursor: none;
+            }
+         }
+
+         .cursor-orb {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--site-cursor-size);
+            height: var(--site-cursor-size);
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition:
+               transform 0.16s ease,
+               width 0.18s ease,
+               height 0.18s ease,
+               background 0.18s ease,
+               box-shadow 0.18s ease,
+               border-color 0.18s ease;
+            /* border: 1px solid rgba(233, 30, 140, 0.35); */
+            background: radial-gradient(
+               circle at 35% 30%,
+               rgba(255, 255, 255, 0.95),
+               rgba(255, 255, 255, 0.2) 22%,
+               rgba(124, 58, 237, 0.12) 55%,
+               rgba(233, 30, 140, 0.08) 100%
+            );
+            box-shadow:
+               0 0 0 1px rgba(124, 58, 237, 0.1),
+               0 0 24px rgba(233, 30, 140, 0.16);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            mix-blend-mode: screen;
+         }
+
+         .cursor-orb::before {
+            content: "";
+            position: absolute;
+            inset: 15px;
+            border-radius: inherit;
+            background: rgba(10, 10, 20, 0.2);
+            border: 2px solid rgba(233, 30, 140, 0.7);
+            transform: rotate(-18deg);
+            clip-path: polygon(
+               18% 18%,
+               68% 34%,
+               42% 48%,
+               58% 82%,
+               48% 86%,
+               32% 52%,
+               14% 70%
+            );
+         }
+
+         .cursor-orb::after {
+            content: "";
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            left: 8px;
+            top: 8px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #f8fafc, #e91e8c);
+            box-shadow: 0 0 10px rgba(233, 30, 140, 0.55);
+         }
+
+         .cursor-orb.is-visible {
+            opacity: 1;
+         }
+
+         .cursor-orb.is-hovering {
+            transform: translate(-50%, -50%) scale(1.22);
+            border-color: rgba(233, 30, 140, 0.6);
+            box-shadow:
+               0 0 0 1px rgba(124, 58, 237, 0.14),
+               0 0 34px rgba(233, 30, 140, 0.28);
+         }
+
+         /* Floating effect layer */
+         .fx-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+         }
+         .fx-ball {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(1px);
+            opacity: 0.45;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+         }
+         .fx-ball.pink {
+            background: radial-gradient(
+               circle at 30% 30%,
+               rgba(251, 113, 182, 0.95),
+               rgba(233, 30, 140, 0.15)
+            );
+            box-shadow: 0 0 40px rgba(233, 30, 140, 0.35);
+         }
+         .fx-ball.purple {
+            background: radial-gradient(
+               circle at 30% 30%,
+               rgba(196, 181, 253, 0.9),
+               rgba(124, 58, 237, 0.12)
+            );
+            box-shadow: 0 0 40px rgba(124, 58, 237, 0.35);
+         }
+         .b1 {
+            width: 190px;
+            height: 190px;
+            top: 10%;
+            left: 6%;
+            animation: floatDrift 18s infinite alternate;
+         }
+         .b2 {
+            width: 130px;
+            height: 130px;
+            top: 72%;
+            left: 18%;
+            animation: floatDrift 22s 1.2s infinite alternate-reverse;
+         }
+         .b3 {
+            width: 220px;
+            height: 220px;
+            top: 18%;
+            right: 9%;
+            animation: floatDrift 20s 0.5s infinite alternate;
+         }
+         .b4 {
+            width: 110px;
+            height: 110px;
+            top: 62%;
+            right: 14%;
+            animation: floatDrift 16s 1.4s infinite alternate-reverse;
+         }
+         .b5 {
+            width: 150px;
+            height: 150px;
+            top: 42%;
+            left: 48%;
+            animation: floatDrift 24s 0.8s infinite alternate;
+         }
+
+         @keyframes floatDrift {
+            0% {
+               transform: translate3d(0, 0, 0) scale(1);
+            }
+            30% {
+               transform: translate3d(24px, -40px, 0) scale(1.05);
+            }
+            60% {
+               transform: translate3d(-18px, 28px, 0) scale(0.96);
+            }
+            100% {
+               transform: translate3d(30px, -22px, 0) scale(1.08);
+            }
+         }
+
+         nav,
+         section,
+         footer {
+            position: relative;
+            z-index: 1;
+         }
+
+         /* Gradient backgrounds */
+         .hero-bg {
+            background: radial-gradient(
+               ellipse 80% 60% at 50% 0%,
+               rgba(124, 58, 237, 0.35) 0%,
+               rgba(233, 30, 140, 0.12) 40%,
+               #0a0a14 70%
+            );
+         }
+
+         /* Nav active */
+         .nav-active {
+            background: linear-gradient(135deg, #e91e8c, #a21caf);
+            color: #fff;
+            border-radius: 9999px;
+            padding: 0.4rem 1.2rem;
+         }
+
+         .nav-logo,
+         .nav-logo.nav-active {
+            background: transparent !important;
+            color: #e91e8c !important;
+            border-radius: 0;
+            padding: 0 !important;
+         }
+
+         /* Gradient border cards */
+         .grad-border {
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            transition:
+               transform 0.28s ease,
+               box-shadow 0.28s ease,
+               border-color 0.28s ease;
+         }
+         .grad-border:hover {
+            transform: translateY(-6px);
+            border-color: rgba(233, 30, 140, 0.55);
+            box-shadow: 0 14px 40px rgba(124, 58, 237, 0.22);
+         }
+         .grad-border-pink {
+            border: 1px dashed rgba(233, 30, 140, 0.5);
+         }
+
+         /* Animated avatar circle */
+         .avatar-ring {
+            background: linear-gradient(135deg, #e91e8c, #7c3aed);
+            padding: 3px;
+            border-radius: 9999px;
+         }
+
+         /* Timeline line */
+         .timeline-line {
+            width: 2px;
+            background: linear-gradient(
+               to bottom,
+               #e91e8c,
+               #7c3aed,
+               transparent
+            );
+         }
+
+         /* Pill tags */
+         .skill-tag {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 9999px;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: #cbd5e1;
+            transition:
+               transform 0.22s ease,
+               border-color 0.22s ease,
+               color 0.22s ease;
+         }
+         .skill-tag:hover {
+            transform: translateY(-3px) scale(1.03);
+            border-color: rgba(233, 30, 140, 0.65);
+            color: #f8fafc;
+         }
+
+         /* Stat cards */
+         .stat-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1rem;
+            transition:
+               transform 0.25s ease,
+               border-color 0.25s ease;
+         }
+         .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(233, 30, 140, 0.5);
+         }
+
+         /* Section label pill */
+         .section-label {
+            display: inline-block;
+            border: 1px solid rgba(233, 30, 140, 0.5);
+            color: #e91e8c;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            font-weight: 600;
+            padding: 0.3rem 1rem;
+            border-radius: 9999px;
+            margin-bottom: 1rem;
+         }
+
+         /* Input fields */
+         .form-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: #e2e8f0;
+            width: 100%;
+            outline: none;
+            transition: border-color 0.2s;
+         }
+         .form-input:focus {
+            border-color: #e91e8c;
+         }
+         .form-input::placeholder {
+            color: #475569;
+         }
+
+         /* Send button */
+         .btn-primary {
+            background: linear-gradient(135deg, #e91e8c, #a21caf);
+            border-radius: 9999px;
+            padding: 0.9rem 2rem;
+            font-weight: 600;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            transition:
+               opacity 0.2s,
+               transform 0.2s ease,
+               box-shadow 0.2s ease;
+         }
+         .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(233, 30, 140, 0.35);
+         }
+
+         /* Hire Me button */
+         .btn-hire {
+            border: 1px solid #e91e8c;
+            border-radius: 9999px;
+            padding: 0.45rem 1.2rem;
+            color: #e91e8c;
+            font-size: 0.875rem;
+            font-weight: 500;
+            background: transparent;
+            cursor: pointer;
+            transition:
+               all 0.2s,
+               transform 0.2s ease;
+         }
+         .btn-hire:hover {
+            background: #e91e8c;
+            color: #fff;
+            transform: translateY(-2px);
+         }
+
+         /* View work btn */
+         .btn-outline {
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 9999px;
+            padding: 0.7rem 1.8rem;
+            color: #e2e8f0;
+            font-weight: 500;
+            background: transparent;
+            cursor: pointer;
+            transition:
+               all 0.2s,
+               transform 0.2s ease;
+         }
+         .btn-outline:hover {
+            border-color: #e91e8c;
+            color: #e91e8c;
+            transform: translateY(-2px);
+         }
+
+         /* Contact icon btn */
+         .icon-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.6rem;
+            width: 2.5rem;
+            height: 2.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            transition:
+               all 0.2s,
+               transform 0.2s ease;
+            cursor: pointer;
+         }
+         .icon-btn:hover {
+            border-color: #e91e8c;
+            color: #e91e8c;
+            transform: translateY(-2px);
+         }
+
+         /* Arrow btn on project cards */
+         .arrow-btn {
+            background: linear-gradient(135deg, #e91e8c, #a21caf);
+            border-radius: 9999px;
+            width: 2.2rem;
+            height: 2.2rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            transition:
+               transform 0.22s ease,
+               box-shadow 0.22s ease;
+         }
+         .arrow-btn:hover {
+            transform: translateY(-2px) rotate(8deg) scale(1.04);
+            box-shadow: 0 10px 24px rgba(233, 30, 140, 0.35);
+         }
+
+         /* Available badge */
+         .avail-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 9999px;
+            padding: 0.35rem 1.1rem;
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+            color: #cbd5e1;
+         }
+
+         /* Quick facts icon */
+         .fact-icon {
+            background: rgba(233, 30, 140, 0.18);
+            border-radius: 0.6rem;
+            width: 2.4rem;
+            height: 2.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+         }
+
+         /* Scrollbar */
+         ::-webkit-scrollbar {
+            width: 6px;
+         }
+         ::-webkit-scrollbar-track {
+            background: #0a0a14;
+         }
+         ::-webkit-scrollbar-thumb {
+            background: #7c3aed;
+            border-radius: 4px;
+         }
+
+         /* Mobile nav hidden */
+         @media (max-width: 768px) {
+            .desktop-nav {
+               display: none;
+            }
+            .fx-ball {
+               opacity: 0.28;
+            }
+         }
+      </style>
+   </head>
+   <body>
+      <div class="cursor-orb" id="cursor-orb" aria-hidden="true"></div>
+      <div class="fx-layer" aria-hidden="true">
+         <span class="fx-ball pink b1"></span>
+         <span class="fx-ball purple b2"></span>
+         <span class="fx-ball purple b3"></span>
+         <span class="fx-ball pink b4"></span>
+         <span class="fx-ball pink b5"></span>
+      </div>
+
+      <!-- ===== NAVBAR ===== -->
+      <nav
+         class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4"
+         style="
+            background: rgba(10, 10, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+         "
+      >
+         <a href="#home" class="nav-logo text-brand-pink font-bold text-lg"
+            >&lt;Ishtiak /&gt;</a
+         >
+         <div
+            class="desktop-nav flex items-center gap-1 text-sm text-slate-300"
+         >
+            <a href="#home" class="nav-active">Home</a>
+            <a
+               href="#about"
+               class="px-4 py-2 rounded-full hover:text-white transition-colors"
+               >About Me</a
+            >
+            <a
+               href="#skills"
+               class="px-4 py-2 rounded-full hover:text-white transition-colors"
+               >Skills &amp; Tools</a
+            >
+            <a
+               href="#experience"
+               class="px-4 py-2 rounded-full hover:text-white transition-colors"
+               >Experience</a
+            >
+            <a
+               href="#projects"
+               class="px-4 py-2 rounded-full hover:text-white transition-colors"
+               >Featured Projects</a
+            >
+            <a
+               href="#education"
+               class="px-4 py-2 rounded-full hover:text-white transition-colors"
+               >Education</a
+            >
+         </div>
+         <a href="#contact" class="btn-hire">Get In Touch</a>
+      </nav>
+
+      <!-- ===== HERO ===== -->
+      <section
+         id="home"
+         class="hero-bg min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16"
+      >
+         <div class="avail-badge mb-8">
+            <span
+               class="w-2 h-2 rounded-full bg-brand-pink animate-pulse"
+            ></span>
+            <span>⌗</span>
+            AVAILABLE FOR WORK
+         </div>
+
+         <!-- Avatar -->
+         <div class="avatar-ring mb-6" style="width: 230px; height: 230px">
+            <div class="w-full h-full rounded-full">
+               <img
+                  src="gis.png"
+                  alt="Ishtiak Ahmed Sabbir"
+                  class="w-full h-full rounded-full object-cover"
+               />
+            </div>
+         </div>
+
+         <p class="text-slate-400 text-lg mb-2">Hello, I'm</p>
+         <h1
+            class="text-5xl md:text-7xl font-black text-white mb-4 leading-tight"
+         >
+            Ishtiak Ahmed Sabbir
+         </h1>
+         <p class="text-brand-pink text-xl md:text-2xl font-semibold mb-6">
+            Computer Science Engineering Student
+         </p>
+         <p class="text-slate-400 max-w-2xl leading-relaxed mb-10">
+            Enthusiastic Computer Science Engineering student currently pursuing
+            a Bachelor's degree, eager to apply academic knowledge in real-world
+            settings. Seeking internship opportunities to enhance my skills in
+            programming, software development, and problem-solving while
+            contributing to innovative projects.
+         </p>
+
+         <div class="flex flex-wrap gap-4 justify-center mb-12">
+            <a href="#contact">
+               <button
+                  class="btn-primary"
+                  style="
+                     width: auto;
+                     padding: 0.75rem 2rem;
+                     border-radius: 9999px;
+                  "
+               >
+                  Get In Touch →
+               </button>
+            </a>
+            <a href="#projects">
+               <button class="btn-outline">View My Work</button>
+            </a>
+         </div>
+
+         <!-- Social icons -->
+         <div class="flex gap-3 mb-16">
+            <a href="mailto:22101044@uap-bd.edu" class="icon-btn" title="Email">
+               <svg
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+               >
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <polyline points="2,4 12,13 22,4" />
+               </svg>
+            </a>
+            <a href="#" class="icon-btn" title="GitHub">
+               <svg
+                  width="18"
+                  height="18"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+               >
+                  <path
+                     d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.42 7.88 10.95.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.53-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.28 1.18-3.09-.12-.3-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.94 10.94 0 0 1 5.72 0c2.18-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.75.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"
+                  />
+               </svg>
+            </a>
+            <a href="#" class="icon-btn" title="LinkedIn">
+               <svg
+                  width="18"
+                  height="18"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+               >
+                  <path
+                     d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
+                  />
+               </svg>
+            </a>
+            <a href="#" class="icon-btn" title="Website">
+               <svg
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+               >
+                  <circle cx="12" cy="12" r="10" />
+                  <path
+                     d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                  />
+               </svg>
+            </a>
+         </div>
+
+         <!-- Stats -->
+         <div class="grid grid-cols-3 gap-4 max-w-xl w-full">
+            <div class="stat-card p-5 text-center">
+               <div class="text-4xl font-black text-brand-pink mb-1">1</div>
+               <div
+                  class="text-xs text-slate-400 tracking-widest font-medium uppercase"
+               >
+                  Years Experience
+               </div>
+            </div>
+            <div
+               class="stat-card p-5 text-center"
+               style="border-color: rgba(233, 30, 140, 0.3)"
+            >
+               <div class="text-4xl font-black text-brand-pink mb-1">5+</div>
+               <div
+                  class="text-xs text-slate-400 tracking-widest font-medium uppercase"
+               >
+                  Projects
+               </div>
+            </div>
+            <div class="stat-card p-5 text-center">
+               <div class="text-4xl font-black text-brand-pink mb-1">13</div>
+               <div
+                  class="text-xs text-slate-400 tracking-widest font-medium uppercase"
+               >
+                  Skills
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- ===== ABOUT ===== -->
+      <section id="about" class="py-24 px-6 max-w-6xl mx-auto">
+         <div class="text-center mb-14">
+            <div class="section-label">ABOUT</div>
+            <h2 class="text-5xl font-black text-white mb-4">About Me</h2>
+            <p class="text-slate-400">
+               Passionate about delivering quality and finding the unfindable
+               bugs.
+            </p>
+         </div>
+
+         <div class="grid md:grid-cols-2 gap-6">
+            <!-- My Story -->
+            <div
+               class="grad-border rounded-2xl p-8"
+               style="background: rgba(255, 255, 255, 0.03)"
+            >
+               <h3 class="text-brand-pink font-bold text-xl mb-4">My Story</h3>
+               <p class="text-slate-300 leading-relaxed">
+                  I am an enthusiastic Computer Science Engineering student
+                  currently pursuing my Bachelor's degree. I am eager to apply
+                  my academic knowledge in real-world settings and am actively
+                  seeking internship opportunities. My goal is to enhance my
+                  skills in programming and software development while
+                  contributing to innovative projects.
+               </p>
+            </div>
+
+            <!-- Quick Facts -->
+            <div
+               class="grad-border rounded-2xl p-8"
+               style="background: rgba(255, 255, 255, 0.03)"
+            >
+               <h3
+                  class="text-brand-pink font-bold text-sm tracking-widest uppercase mb-6"
+               >
+                  Quick Facts
+               </h3>
+               <div class="space-y-4">
+                  <div class="flex items-center gap-4">
+                     <div class="fact-icon">
+                        <svg
+                           width="16"
+                           height="16"
+                           fill="none"
+                           stroke="#e91e8c"
+                           stroke-width="2"
+                           viewBox="0 0 24 24"
+                        >
+                           <circle cx="12" cy="8" r="4" />
+                           <path d="M4 20c0-4 3.58-7 8-7s8 3 8 7" />
+                        </svg>
+                     </div>
+                     <div>
+                        <div
+                           class="text-xs text-slate-500 uppercase tracking-wider"
+                        >
+                           Name
+                        </div>
+                        <div class="text-white font-medium">
+                           Ishtiak Ahmed Sabbir
+                        </div>
+                     </div>
+                  </div>
+                  <div class="flex items-center gap-4">
+                     <div class="fact-icon">
+                        <svg
+                           width="16"
+                           height="16"
+                           fill="none"
+                           stroke="#e91e8c"
+                           stroke-width="2"
+                           viewBox="0 0 24 24"
+                        >
+                           <rect x="2" y="4" width="20" height="16" rx="2" />
+                           <polyline points="2,4 12,13 22,4" />
+                        </svg>
+                     </div>
+                     <div>
+                        <div
+                           class="text-xs text-slate-500 uppercase tracking-wider"
+                        >
+                           Email
+                        </div>
+                        <div class="text-white font-medium">
+                           22101044@uap-bd.edu
+                        </div>
+                     </div>
+                  </div>
+                  <div class="flex items-center gap-4">
+                     <div class="fact-icon">
+                        <svg
+                           width="16"
+                           height="16"
+                           fill="none"
+                           stroke="#e91e8c"
+                           stroke-width="2"
+                           viewBox="0 0 24 24"
+                        >
+                           <path
+                              d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.4 19a19.5 19.5 0 0 1-5.5-5.5A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 5.5 5.5l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                           />
+                        </svg>
+                     </div>
+                     <div>
+                        <div
+                           class="text-xs text-slate-500 uppercase tracking-wider"
+                        >
+                           Phone
+                        </div>
+                        <div class="text-white font-medium">+8801518962868</div>
+                     </div>
+                  </div>
+                  <div class="flex items-center gap-4">
+                     <div class="fact-icon">
+                        <svg
+                           width="16"
+                           height="16"
+                           fill="none"
+                           stroke="#e91e8c"
+                           stroke-width="2"
+                           viewBox="0 0 24 24"
+                        >
+                           <path
+                              d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
+                           />
+                           <circle cx="12" cy="10" r="3" />
+                        </svg>
+                     </div>
+                     <div>
+                        <div
+                           class="text-xs text-slate-500 uppercase tracking-wider"
+                        >
+                           Location
+                        </div>
+                        <div class="text-white font-medium">
+                           Dhanmondi, Dhaka, Bangladesh
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- ===== SKILLS ===== -->
+      <section id="skills" class="py-24 px-6 max-w-6xl mx-auto">
+         <div class="text-center mb-14">
+            <div class="section-label">EXPERTISE</div>
+            <h2 class="text-5xl font-black text-white mb-4">
+               Skills &amp; Tools
+            </h2>
+            <p class="text-slate-400">
+               Technologies and methodologies I use to ship reliable software.
+            </p>
+         </div>
+
+         <div class="grid md:grid-cols-3 gap-5">
+            <!-- Programming Languages -->
+            <div
+               class="grad-border rounded-2xl p-6"
+               style="background: rgba(255, 255, 255, 0.03)"
+            >
+               <div class="flex items-center gap-3 mb-3">
+                  <div class="fact-icon">
+                     <svg
+                        width="16"
+                        height="16"
+                        fill="none"
+                        stroke="#e91e8c"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                     >
+                        <polyline points="16 18 22 12 16 6" />
+                        <polyline points="8 6 2 12 8 18" />
+                     </svg>
+                  </div>
+                  <h3 class="font-bold text-white">Programming Languages</h3>
+               </div>
+               <p class="text-slate-500 text-sm mb-4">
+                  Languages used for software development and scripting.
+               </p>
+               <div class="flex flex-wrap gap-2">
+                  <span class="skill-tag">☕ Java</span>
+                  <span class="skill-tag">🐍 Python</span>
+                  <span class="skill-tag">⚙️ C++</span>
+               </div>
+            </div>
+
+            <!-- Web Development -->
+            <div
+               class="grad-border rounded-2xl p-6"
+               style="background: rgba(255, 255, 255, 0.03)"
+            >
+               <div class="flex items-center gap-3 mb-3">
+                  <div class="fact-icon">
+                     <svg
+                        width="16"
+                        height="16"
+                        fill="none"
+                        stroke="#e91e8c"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                     >
+                        <circle cx="12" cy="12" r="10" />
+                        <path
+                           d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                        />
+                     </svg>
+                  </div>
+                  <h3 class="font-bold text-white">Web Development</h3>
+               </div>
+               <p class="text-slate-500 text-sm mb-4">
+                  Skills related to building and maintaining websites.
+               </p>
+               <div class="flex flex-wrap gap-2">
+                  <span class="skill-tag">📄 HTML</span>
+                  <span class="skill-tag">🎨 CSS</span>
+                  <span class="skill-tag">🎸 Django</span>
+               </div>
+            </div>
+
+            <!-- Database Management -->
+            <div
+               class="grad-border rounded-2xl p-6"
+               style="background: rgba(255, 255, 255, 0.03)"
+            >
+               <div class="flex items-center gap-3 mb-3">
+                  <div class="fact-icon">
+                     <svg
+                        width="16"
+                        height="16"
+                        fill="none"
+                        stroke="#e91e8c"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                     >
+                        <ellipse cx="12" cy="5" rx="9" ry="3" />
+                        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                     </svg>
+                  </div>
+                  <h3 class="font-bold text-white">Database Management</h3>
+               </div>
+               <p class="text-slate-500 text-sm mb-4">
+                  Skills for managing and querying databases.
+               </p>
+               <div class="flex flex-wrap gap-2">
+                  <span class="skill-tag">🗄️ SQL</span>
+               </div>
+            </div>
+
+            <!-- Version Control -->
+            <div
+               class="grad-border rounded-2xl p-6"
+               style="background: rgba(255, 255, 255, 0.03)"
+            >
+               <div class="flex items-center gap-3 mb-3">
+                  <div class="fact-icon">
+                     <svg
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                        style="color: #e91e8c"
+                     >
+                        <path
+                           d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a1 1 0 0 0-1.28.04L.19 7.866a1 1 0 0 0-.07 1.405L4.09 13.8l-4.01 4.527a1 1 0 0 0 .07 1.405l1.42 1.375a1 1 0 0 0 1.27.043l4.13-3.13 9.46 8.63a1.492 1.492 0 0 0 1.71.29l4.93-2.38a1.5 1.5 0 0 0 .85-1.36l0-16.71a1.5 1.5 0 0 0-.85-1.36z"
+                        />
+                     </svg>
+                  </div>
+                  <h3 class="font-bold text-white">Version Control</h3>
+               </div>
+               <p class="text-slate-500 text-sm mb-4">
+                  Tools for managing changes to source code.
+               </p>
+               <div class="flex flex-wrap gap-2">
+                  <span class="skill-tag">🔷 Git</span>
+                  <span class="skill-tag">🐙 GitHub</span>
+               </div>
+            </div>
+
+            <!-- Data Science & Analytics -->
+            <div
+               class="grad-border rounded-2xl p-6"
+               style="background: rgba(255, 255, 255, 0.03)"
+            >
+               <div class="flex items-center gap-3 mb-3">
+                  <div class="fact-icon">
+                     <svg
+                        width="16"
+                        height="16"
+                        fill="none"
+                        stroke="#e91e8c"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                     >
+                        <line x1="18" y1="20" x2="18" y2="10" />
+                        <line x1="12" y1="20" x2="12" y2="4" />
+                        <line x1="6" y1="20" x2="6" y2="14" />
+                     </svg>
+                  </div>
+                  <h3 class="font-bold text-white">
+                     Data Science &amp; Analytics
+                  </h3>
+               </div>
+               <p class="text-slate-500 text-sm mb-4">
+                  Skills related to data analysis and machine learning.
+               </p>
+               <div class="flex flex-wrap gap-2">
+                  <span class="skill-tag">📊 Data Science</span>
+                  <span class="skill-tag">🤖 Machine Learning</span>
+               </div>
+            </div>
+
+            <!-- Project Management -->
+            <div
+               class="grad-border rounded-2xl p-6"
+               style="background: rgba(255, 255, 255, 0.03)"
+            >
+               <div class="flex items-center gap-3 mb-3">
+                  <div class="fact-icon">
+                     <svg
+                        width="16"
+                        height="16"
+                        fill="none"
+                        stroke="#e91e8c"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                     >
+                        <rect x="2" y="3" width="20" height="14" rx="2" />
+                        <path d="M8 21h8M12 17v4" />
+                     </svg>
+                  </div>
+                  <h3 class="font-bold text-white">Project Management</h3>
+               </div>
+               <p class="text-slate-500 text-sm mb-4">
+                  Skills for managing projects and teamwork.
+               </p>
+               <div class="flex flex-wrap gap-2">
+                  <span class="skill-tag">📋 Project Management</span>
+                  <span class="skill-tag">🤝 Teamwork</span>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- ===== EXPERIENCE ===== -->
+      <section id="experience" class="py-24 px-6 max-w-5xl mx-auto">
+         <div class="text-center mb-16">
+            <div class="section-label">EXPERIENCE</div>
+            <h2 class="text-5xl font-black text-white mb-4">Experience</h2>
+            <p class="text-slate-400">
+               A timeline of professional roles and contributions.
+            </p>
+         </div>
+
+         <div class="relative">
+            <!-- Center line -->
+            <div
+               class="timeline-line absolute left-1/2 top-0 bottom-0 -translate-x-1/2 hidden md:block"
+            ></div>
+
+            <!-- Entry 1 — Left -->
+            <div class="md:grid md:grid-cols-2 md:gap-10 mb-12 items-center">
+               <div
+                  class="grad-border rounded-2xl p-6 md:text-right"
+                  style="background: rgba(255, 255, 255, 0.03)"
+               >
+                  <div class="flex items-center gap-3 mb-4 md:justify-end">
+                     <div class="fact-icon">
+                        <svg
+                           width="16"
+                           height="16"
+                           fill="none"
+                           stroke="#e91e8c"
+                           stroke-width="2"
+                           viewBox="0 0 24 24"
+                        >
+                           <rect x="2" y="7" width="20" height="14" rx="2" />
+                           <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                        </svg>
+                     </div>
+                     <h3 class="font-bold text-white text-lg">
+                        Backend Developer (Intern)
+                     </h3>
+                  </div>
+                  <p class="text-brand-pink text-sm font-semibold mb-1">
+                     Eutropia-IT · 2026
+                  </p>
+                  <ul
+                     class="text-slate-300 text-sm space-y-1 mt-3 md:text-right list-none"
+                  >
+                     <li>Worked as a Backend Developer</li>
+                     <li>
+                        Designed and implemented web applications using Tailwind
+                        &amp; Django
+                     </li>
+                     <li>Handled backend logic and frontend integration</li>
+                     <li>
+                        Contributed to team projects and improved application
+                        performance
+                     </li>
+                  </ul>
+               </div>
+               <div class="hidden md:flex justify-start items-center">
+                  <div
+                     class="w-4 h-4 rounded-full bg-brand-pink -ml-2 flex-shrink-0 border-2 border-brand-dark"
+                  ></div>
+               </div>
+            </div>
+
+            <!-- Entry 2 — Right -->
+            <div class="md:grid md:grid-cols-2 md:gap-10 mb-12 items-center">
+               <div class="hidden md:flex justify-end items-center">
+                  <div
+                     class="w-4 h-4 rounded-full bg-brand-pink -mr-2 flex-shrink-0 border-2 border-brand-dark"
+                  ></div>
+               </div>
+               <div
+                  class="grad-border rounded-2xl p-6"
+                  style="background: rgba(255, 255, 255, 0.03)"
+               >
+                  <div class="flex items-center gap-3 mb-4">
+                     <div class="fact-icon">
+                        <svg
+                           width="16"
+                           height="16"
+                           fill="none"
+                           stroke="#e91e8c"
+                           stroke-width="2"
+                           viewBox="0 0 24 24"
+                        >
+                           <rect x="2" y="7" width="20" height="14" rx="2" />
+                           <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                        </svg>
+                     </div>
+                     <h3 class="font-bold text-white text-lg">Teacher</h3>
+                  </div>
+                  <p class="text-brand-pink text-sm font-semibold mb-3">
+                     Safe School &amp; College · 2021–2022
+                  </p>
+                  <ul class="text-slate-300 text-sm space-y-1">
+                     <li>
+                        • Managed various types of events, such as picnics and
+                        sports events
+                     </li>
+                     <li>• Facilitated student engagement and participation</li>
+                     <li>
+                        • Coordinated with staff and parents for event success
+                     </li>
+                     <li>• Promoted a positive school environment</li>
+                  </ul>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- ===== PROJECTS ===== -->
+      <section id="projects" class="py-24 px-6 max-w-6xl mx-auto">
+         <div class="text-center mb-14">
+            <div class="section-label">PROJECTS</div>
+            <h2 class="text-5xl font-black text-white mb-4">
+               Featured Projects
+            </h2>
+            <p class="text-slate-400">
+               Selected work showcasing my testing and engineering approach.
+            </p>
+         </div>
+
+         <div class="grid md:grid-cols-2 gap-6">
+            <!-- Project 1 -->
+            <div
+               class="grad-border rounded-2xl overflow-hidden"
+               style="background: rgba(255, 255, 255, 0.03)"
+            >
+               <div
+                  class="h-48 flex items-center justify-center"
+                  style="background: linear-gradient(135deg, #0f1123, #1e1b4b)"
+               >
+                  <svg
+                     viewBox="0 0 240 192"
+                     class="w-full h-full"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg"
+                  >
+                     <circle
+                        cx="74"
+                        cy="66"
+                        r="34"
+                        fill="rgba(233,30,140,0.18)"
+                     />
+                     <circle
+                        cx="126"
+                        cy="92"
+                        r="18"
+                        fill="rgba(124,58,237,0.22)"
+                     />
+                     <path
+                        d="M54 126c18-18 30-26 42-26s24 8 42 26"
+                        stroke="#f8fafc"
+                        stroke-width="8"
+                        stroke-linecap="round"
+                     />
+                     <circle cx="74" cy="62" r="9" fill="#f8fafc" />
+                     <path
+                        d="M154 46h34v34"
+                        stroke="#e91e8c"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                     />
+                     <path
+                        d="M188 46l-36 36"
+                        stroke="#e91e8c"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                     />
+                  </svg>
+               </div>
+               <div class="p-6">
+                  <div class="flex items-start justify-between mb-3">
+                     <h3 class="font-bold text-white text-lg">
+                        Child care management system
+                     </h3>
+                     <div class="arrow-btn flex-shrink-0 ml-3">↗</div>
+                  </div>
+                  <ul class="text-slate-300 text-sm space-y-1 mb-4">
+                     <li>
+                        • Developed a comprehensive system for managing child
+                        care services
+                     </li>
+                     <li>
+                        • Utilized Tailwind, Python, and SQL for backend and
+                        database management
+                     </li>
+                     <li>
+                        • Implemented Selenium testing for quality assurance
+                     </li>
+                  </ul>
+                  <div class="flex flex-wrap gap-2">
+                     <span class="skill-tag">🌊 Tailwind</span>
+                     <span class="skill-tag">🐍 Python</span>
+                     <span class="skill-tag">🗄️ SQL</span>
+                     <span class="skill-tag">🧪 Selenium Testing</span>
+                  </div>
+               </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div
+               class="grad-border rounded-2xl overflow-hidden"
+               style="background: rgba(255, 255, 255, 0.03)"
+            >
+               <div
+                  class="h-48 flex items-center justify-center"
+                  style="background: linear-gradient(135deg, #0f1123, #1e1b4b)"
+               >
+                  <svg
+                     viewBox="0 0 240 192"
+                     class="w-full h-full"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg"
+                  >
+                     <rect
+                        x="36"
+                        y="56"
+                        width="168"
+                        height="80"
+                        rx="18"
+                        fill="rgba(124,58,237,0.18)"
+                        stroke="rgba(255,255,255,0.16)"
+                     />
+                     <path
+                        d="M56 120h128"
+                        stroke="#e91e8c"
+                        stroke-width="8"
+                        stroke-linecap="round"
+                     />
+                     <path
+                        d="M74 82h92"
+                        stroke="#f8fafc"
+                        stroke-width="7"
+                        stroke-linecap="round"
+                        opacity="0.9"
+                     />
+                     <circle cx="82" cy="82" r="10" fill="#e91e8c" />
+                     <circle cx="120" cy="82" r="10" fill="#7c3aed" />
+                     <circle cx="158" cy="82" r="10" fill="#e91e8c" />
+                     <path
+                        d="M52 42h36v36"
+                        stroke="#f8fafc"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                     />
+                     <path
+                        d="M188 42l-36 36"
+                        stroke="#f8fafc"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                     />
+                  </svg>
+               </div>
+               <div class="p-6">
+                  <div class="flex items-start justify-between mb-3">
+                     <h3 class="font-bold text-white text-lg">
+                        Campus network design
+                     </h3>
+                     <div class="arrow-btn flex-shrink-0 ml-3">↗</div>
+                  </div>
+                  <ul class="text-slate-300 text-sm space-y-1 mb-4">
+                     <li>
+                        • Designed a robust campus network to enhance
+                        connectivity
+                     </li>
+                     <li>• Utilized Cisco technologies for implementation</li>
+                     <li>• Improved network efficiency and user experience</li>
+                  </ul>
+                  <div class="flex flex-wrap gap-2">
+                     <span class="skill-tag">🔵 Cisco</span>
+                  </div>
+               </div>
+            </div>
+
+            <!-- Project 3 — Pac-Man (from your known projects) -->
+            <div
+               class="grad-border rounded-2xl overflow-hidden"
+               style="background: rgba(255, 255, 255, 0.03)"
+            >
+               <div
+                  class="h-48 flex items-center justify-center"
+                  style="background: linear-gradient(135deg, #0f1123, #1e1b4b)"
+               >
+                  <svg
+                     viewBox="0 0 240 192"
+                     class="w-full h-full"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg"
+                  >
+                     <circle cx="104" cy="96" r="42" fill="#f4d03f" />
+                     <circle cx="120" cy="78" r="8" fill="#0f1123" />
+                     <path
+                        d="M104 96h118"
+                        stroke="#e91e8c"
+                        stroke-width="8"
+                        stroke-dasharray="10 10"
+                        stroke-linecap="round"
+                     />
+                     <circle
+                        cx="168"
+                        cy="48"
+                        r="16"
+                        fill="rgba(124,58,237,0.28)"
+                     />
+                     <circle
+                        cx="192"
+                        cy="132"
+                        r="12"
+                        fill="rgba(233,30,140,0.26)"
+                     />
+                     <path
+                        d="M72 132l-22 18"
+                        stroke="#f8fafc"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                     />
+                  </svg>
+               </div>
+               <div class="p-6">
+                  <div class="flex items-start justify-between mb-3">
+                     <h3 class="font-bold text-white text-lg">
+                        Pac-Man Game (OpenGL)
+                     </h3>
+                     <div class="arrow-btn flex-shrink-0 ml-3">↗</div>
+                  </div>
+                  <ul class="text-slate-300 text-sm space-y-1 mb-4">
+                     <li>• Developed a Pac-Man game in C++ with OpenGL/GLUT</li>
+                     <li>
+                        • Implemented game logic, collision detection, and
+                        rendering pipeline
+                     </li>
+                     <li>• Group project with modular code architecture</li>
+                  </ul>
+                  <div class="flex flex-wrap gap-2">
+                     <span class="skill-tag">⚙️ C++</span>
+                     <span class="skill-tag">🎮 OpenGL</span>
+                     <span class="skill-tag">🖥️ GLUT</span>
+                  </div>
+               </div>
+            </div>
+
+            <!-- Project 4 — Mini Compiler -->
+            <div
+               class="grad-border rounded-2xl overflow-hidden"
+               style="background: rgba(255, 255, 255, 0.03)"
+            >
+               <div
+                  class="h-48 flex items-center justify-center"
+                  style="background: linear-gradient(135deg, #0f1123, #1e1b4b)"
+               >
+                  <svg
+                     viewBox="0 0 240 192"
+                     class="w-full h-full"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg"
+                  >
+                     <rect
+                        x="50"
+                        y="42"
+                        width="140"
+                        height="108"
+                        rx="16"
+                        fill="rgba(233,30,140,0.12)"
+                        stroke="rgba(255,255,255,0.15)"
+                     />
+                     <path
+                        d="M78 72h84"
+                        stroke="#f8fafc"
+                        stroke-width="8"
+                        stroke-linecap="round"
+                     />
+                     <path
+                        d="M78 96h58"
+                        stroke="#7c3aed"
+                        stroke-width="8"
+                        stroke-linecap="round"
+                     />
+                     <path
+                        d="M78 120h70"
+                        stroke="#e91e8c"
+                        stroke-width="8"
+                        stroke-linecap="round"
+                     />
+                     <path
+                        d="M158 72l18 18-18 18"
+                        stroke="#f8fafc"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                     />
+                     <path
+                        d="M56 150l24-24"
+                        stroke="#7c3aed"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                     />
+                  </svg>
+               </div>
+               <div class="p-6">
+                  <div class="flex items-start justify-between mb-3">
+                     <h3 class="font-bold text-white text-lg">Mini Compiler</h3>
+                     <div class="arrow-btn flex-shrink-0 ml-3">↗</div>
+                  </div>
+                  <ul class="text-slate-300 text-sm space-y-1 mb-4">
+                     <li>• Built a mini compiler using Lex and YACC</li>
+                     <li>
+                        • Implemented lexical analysis, parsing, and code
+                        generation stages
+                     </li>
+                     <li>• Written for CSE 430 Compiler Design Lab</li>
+                  </ul>
+                  <div class="flex flex-wrap gap-2">
+                     <span class="skill-tag">🔧 Lex</span>
+                     <span class="skill-tag">📝 YACC</span>
+                     <span class="skill-tag">⚙️ C</span>
+                  </div>
+               </div>
+            </div>
+
+            <!-- Project 5 — IoT-based Smart Irrigation System -->
+            <div
+               class="grad-border rounded-2xl overflow-hidden"
+               style="background: rgba(255, 255, 255, 0.03)"
+            >
+               <div
+                  class="h-48 flex items-center justify-center"
+                  style="background: linear-gradient(135deg, #0f1123, #1e1b4b)"
+               >
+                  <svg
+                     viewBox="0 0 240 192"
+                     class="w-full h-full"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg"
+                  >
+                     <path
+                        d="M120 34c24 28 36 51 36 74 0 24-16 44-36 44s-36-20-36-44c0-23 12-46 36-74z"
+                        fill="#e91e8c"
+                        opacity="0.22"
+                     />
+                     <path
+                        d="M120 72c18 18 27 34 27 49 0 15-12 26-27 26s-27-11-27-26c0-15 9-31 27-49z"
+                        fill="#f8fafc"
+                        opacity="0.9"
+                     />
+                     <path
+                        d="M80 146h80"
+                        stroke="#7c3aed"
+                        stroke-width="8"
+                        stroke-linecap="round"
+                     />
+                     <path
+                        d="M92 130c18 10 38 10 56 0"
+                        stroke="#e91e8c"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                     />
+                     <circle
+                        cx="70"
+                        cy="56"
+                        r="10"
+                        fill="#7c3aed"
+                        opacity="0.35"
+                     />
+                  </svg>
+               </div>
+               <div class="p-6">
+                  <div class="flex items-start justify-between mb-3">
+                     <h3 class="font-bold text-white text-lg">
+                        IoT-based Smart Irrigation System
+                     </h3>
+                     <div class="arrow-btn flex-shrink-0 ml-3">↗</div>
+                  </div>
+                  <ul class="text-slate-300 text-sm space-y-1 mb-4">
+                     <li>
+                        • Created an IoT solution for efficient irrigation
+                        management
+                     </li>
+                     <li>• Utilized Arduino Uno for hardware implementation</li>
+                     <li>
+                        • Enhanced water conservation and agricultural
+                        productivity
+                     </li>
+                  </ul>
+                  <div class="flex flex-wrap gap-2">
+                     <span class="skill-tag">🌱 IoT</span>
+                     <span class="skill-tag">🔌 Arduino Uno</span>
+                  </div>
+               </div>
+            </div>
+
+            <!-- Project 6 — Blog Post, Weather API integration -->
+            <div
+               class="grad-border rounded-2xl overflow-hidden"
+               style="background: rgba(255, 255, 255, 0.03)"
+            >
+               <div
+                  class="h-48 flex items-center justify-center"
+                  style="background: linear-gradient(135deg, #0f1123, #1e1b4b)"
+               >
+                  <svg
+                     viewBox="0 0 240 192"
+                     class="w-full h-full"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg"
+                  >
+                     <rect
+                        x="68"
+                        y="48"
+                        width="104"
+                        height="78"
+                        rx="18"
+                        fill="rgba(124,58,237,0.18)"
+                        stroke="rgba(255,255,255,0.15)"
+                     />
+                     <path d="M112 126h16v16h-16z" fill="#f8fafc" />
+                     <circle cx="96" cy="78" r="8" fill="#f8fafc" />
+                     <circle cx="144" cy="78" r="8" fill="#f8fafc" />
+                     <path
+                        d="M92 102c10 8 46 8 56 0"
+                        stroke="#e91e8c"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                     />
+                     <path
+                        d="M168 62l22-22"
+                        stroke="#7c3aed"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                     />
+                     <circle cx="182" cy="44" r="8" fill="#e91e8c" />
+                     <circle
+                        cx="58"
+                        cy="146"
+                        r="10"
+                        fill="#7c3aed"
+                        opacity="0.3"
+                     />
+                  </svg>
+               </div>
+               <div class="p-6">
+                  <div class="flex items-start justify-between mb-3">
+                     <h3 class="font-bold text-white text-lg">
+                        Blog Post, Weather API integration
+                     </h3>
+                     <div class="arrow-btn flex-shrink-0 ml-3">↗</div>
+                  </div>
+                  <ul class="text-slate-300 text-sm space-y-1 mb-4">
+                     <li>
+                        • Developed a blog that integrates weather data through
+                        API
+                     </li>
+                     <li>
+                        • Enhanced user experience with real-time weather
+                        updates
+                     </li>
+                     <li>
+                        • Utilized modern web technologies for implementation
+                     </li>
+                  </ul>
+                  <div class="flex flex-wrap gap-2">
+                     <span class="skill-tag">📝 Blog Development</span>
+                     <span class="skill-tag">🌦️ Weather API</span>
+                     <span class="skill-tag">💻 Web Technologies</span>
+                  </div>
+               </div>
+            </div>
+
+            <!-- Project 7 — Bizbot -->
+            <div
+               class="grad-border rounded-2xl overflow-hidden"
+               style="background: rgba(255, 255, 255, 0.03)"
+            >
+               <div
+                  class="h-48 flex items-center justify-center"
+                  style="background: linear-gradient(135deg, #0f1123, #1e1b4b)"
+               >
+                  <svg
+                     viewBox="0 0 240 192"
+                     class="w-full h-full"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg"
+                  >
+                     <rect
+                        x="52"
+                        y="58"
+                        width="136"
+                        height="78"
+                        rx="18"
+                        fill="rgba(233,30,140,0.12)"
+                        stroke="rgba(255,255,255,0.15)"
+                     />
+                     <path
+                        d="M88 58v-12a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8v12"
+                        stroke="#f8fafc"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                     />
+                     <rect
+                        x="74"
+                        y="84"
+                        width="92"
+                        height="46"
+                        rx="10"
+                        fill="rgba(124,58,237,0.2)"
+                     />
+                     <path
+                        d="M74 104h92"
+                        stroke="#f8fafc"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                     />
+                     <path
+                        d="M96 96h48"
+                        stroke="#e91e8c"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                     />
+                     <circle cx="86" cy="96" r="5" fill="#f8fafc" />
+                     <circle cx="158" cy="96" r="5" fill="#f8fafc" />
+                     <path
+                        d="M170 54l20-20"
+                        stroke="#7c3aed"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                     />
+                     <circle cx="188" cy="34" r="8" fill="#e91e8c" />
+                  </svg>
+               </div>
+               <div class="p-6">
+                  <div class="flex items-start justify-between mb-3">
+                     <h3 class="font-bold text-white text-lg">Bizbot</h3>
+                     <div class="arrow-btn flex-shrink-0 ml-3">↗</div>
+                  </div>
+                  <ul class="text-slate-300 text-sm space-y-1 mb-4">
+                     <li>• Developed an AI-based Bangla business assistant</li>
+                     <li>
+                        • Implemented natural language processing for user
+                        interaction
+                     </li>
+                     <li>
+                        • Contributed to AI applications in local languages
+                     </li>
+                  </ul>
+                  <div class="flex flex-wrap gap-2">
+                     <span class="skill-tag">🤖 AI Assistant</span>
+                     <span class="skill-tag">🗣️ NLP</span>
+                     <span class="skill-tag">🇧🇩 Bangla Language AI</span>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- ===== EDUCATION ===== -->
+      <section id="education" class="py-24 px-6 max-w-5xl mx-auto">
+         <div class="text-center mb-14">
+            <div class="section-label">EDUCATION</div>
+            <h2 class="text-5xl font-black text-white mb-4">Education</h2>
+            <p class="text-slate-400">
+               Academic background and certifications.
+            </p>
+         </div>
+
+         <div class="grid md:grid-cols-2 gap-5">
+            <!-- BSc -->
+            <div
+               class="grad-border rounded-2xl p-6"
+               style="background: rgba(255, 255, 255, 0.03)"
+            >
+               <div class="flex items-start gap-4">
+                  <div class="fact-icon mt-1">
+                     <svg
+                        width="16"
+                        height="16"
+                        fill="none"
+                        stroke="#e91e8c"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                     >
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                     </svg>
+                  </div>
+                  <div>
+                     <h3 class="font-bold text-white text-base mb-1">
+                        Bachelor of Science in Computer Science &amp;
+                        Engineering
+                     </h3>
+                     <p class="text-brand-pink text-sm font-semibold mb-2">
+                        University of Asia Pacific
+                     </p>
+                     <p class="text-slate-400 text-sm mb-1">
+                        Expected Year: July, 2026
+                     </p>
+                     <p class="text-slate-300 text-sm font-semibold">
+                        CGPA: 3.9
+                     </p>
+                  </div>
+               </div>
+            </div>
+
+            <!-- HSC -->
+            <div
+               class="grad-border rounded-2xl p-6"
+               style="background: rgba(255, 255, 255, 0.03)"
+            >
+               <div class="flex items-start gap-4">
+                  <div class="fact-icon mt-1">
+                     <svg
+                        width="16"
+                        height="16"
+                        fill="none"
+                        stroke="#e91e8c"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                     >
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                     </svg>
+                  </div>
+                  <div>
+                     <h3 class="font-bold text-white text-base mb-1">
+                        Higher Secondary Certificate
+                     </h3>
+                     <p class="text-brand-pink text-sm font-semibold mb-2">
+                        Kalikapur Abdul Matin Khashru Govt. College
+                     </p>
+                     <p class="text-slate-400 text-sm mb-1">2020</p>
+                     <p class="text-slate-300 text-sm font-semibold">
+                        GPA: 4.78
+                     </p>
+                  </div>
+               </div>
+            </div>
+
+            <!-- SSC -->
+            <div
+               class="grad-border rounded-2xl p-6"
+               style="background: rgba(255, 255, 255, 0.03)"
+            >
+               <div class="flex items-start gap-4">
+                  <div class="fact-icon mt-1">
+                     <svg
+                        width="16"
+                        height="16"
+                        fill="none"
+                        stroke="#e91e8c"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                     >
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                     </svg>
+                  </div>
+                  <div>
+                     <h3 class="font-bold text-white text-base mb-1">
+                        Secondary School Certificate
+                     </h3>
+                     <p class="text-brand-pink text-sm font-semibold mb-2">
+                        Burichong Ananda Pilot Govt. High School
+                     </p>
+                     <p class="text-slate-400 text-sm mb-1">2018</p>
+                     <p class="text-slate-300 text-sm font-semibold">
+                        GPA: 4.56
+                     </p>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- ===== CONTACT ===== -->
+      <section id="contact" class="py-24 px-6 max-w-5xl mx-auto">
+         <div class="text-center mb-14">
+            <div class="section-label">CONTACT</div>
+            <h2 class="text-5xl font-black text-white mb-4">Get In Touch</h2>
+            <p class="text-slate-400">
+               Let's collaborate on your next project — I usually reply within
+               24 hours.
+            </p>
+         </div>
+
+         <div class="grid md:grid-cols-2 gap-6">
+            <!-- Contact info -->
+            <div
+               class="grad-border rounded-2xl p-8"
+               style="background: rgba(255, 255, 255, 0.03)"
+            >
+               <h3 class="font-bold text-white text-xl mb-2">Let's Connect</h3>
+               <p class="text-slate-400 text-sm mb-8">
+                  Available for new opportunities and collaborations.
+               </p>
+
+               <div class="space-y-5 mb-8">
+                  <div class="flex items-center gap-4">
+                     <div class="fact-icon">
+                        <svg
+                           width="16"
+                           height="16"
+                           fill="none"
+                           stroke="#e91e8c"
+                           stroke-width="2"
+                           viewBox="0 0 24 24"
+                        >
+                           <rect x="2" y="4" width="20" height="16" rx="2" />
+                           <polyline points="2,4 12,13 22,4" />
+                        </svg>
+                     </div>
+                     <div>
+                        <div
+                           class="text-xs text-slate-500 uppercase tracking-wider"
+                        >
+                           Email
+                        </div>
+                        <div class="text-white text-sm">
+                           22101044@uap-bd.edu
+                        </div>
+                     </div>
+                  </div>
+                  <div class="flex items-center gap-4">
+                     <div class="fact-icon">
+                        <svg
+                           width="16"
+                           height="16"
+                           fill="none"
+                           stroke="#e91e8c"
+                           stroke-width="2"
+                           viewBox="0 0 24 24"
+                        >
+                           <path
+                              d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.4 19a19.5 19.5 0 0 1-5.5-5.5A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 5.5 5.5l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                           />
+                        </svg>
+                     </div>
+                     <div>
+                        <div
+                           class="text-xs text-slate-500 uppercase tracking-wider"
+                        >
+                           Phone
+                        </div>
+                        <div class="text-white text-sm">+8801518962868</div>
+                     </div>
+                  </div>
+                  <div class="flex items-center gap-4">
+                     <div class="fact-icon">
+                        <svg
+                           width="16"
+                           height="16"
+                           fill="none"
+                           stroke="#e91e8c"
+                           stroke-width="2"
+                           viewBox="0 0 24 24"
+                        >
+                           <path
+                              d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
+                           />
+                           <circle cx="12" cy="10" r="3" />
+                        </svg>
+                     </div>
+                     <div>
+                        <div
+                           class="text-xs text-slate-500 uppercase tracking-wider"
+                        >
+                           Location
+                        </div>
+                        <div class="text-white text-sm">
+                           Dhanmondi, Dhaka, Bangladesh
+                        </div>
+                     </div>
+                  </div>
+               </div>
+
+               <div
+                  class="border-t border-white border-opacity-10 pt-6 flex gap-3"
+               >
+                  <a href="#" class="icon-btn">
+                     <svg
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                     >
+                        <path
+                           d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.42 7.88 10.95.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.53-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.28 1.18-3.09-.12-.3-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.94 10.94 0 0 1 5.72 0c2.18-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.75.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"
+                        />
+                     </svg>
+                  </a>
+                  <a href="#" class="icon-btn">
+                     <svg
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                     >
+                        <path
+                           d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
+                        />
+                     </svg>
+                  </a>
+                  <a href="#" class="icon-btn">
+                     <svg
+                        width="16"
+                        height="16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                     >
+                        <circle cx="12" cy="12" r="10" />
+                        <path
+                           d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                        />
+                     </svg>
+                  </a>
+               </div>
+            </div>
+
+            <!-- Contact form -->
+            <form
+               id="contact-form"
+               class="grad-border rounded-2xl p-8"
+               style="background: rgba(255, 255, 255, 0.03)"
+            >
+               <div class="grid grid-cols-2 gap-4 mb-4">
+                  <div>
+                     <label
+                        class="text-xs text-slate-400 uppercase tracking-wider block mb-2"
+                        >Name</label
+                     >
+                     <input
+                        id="contact-name"
+                        type="text"
+                        placeholder="John Doe"
+                        class="form-input"
+                     />
+                  </div>
+                  <div>
+                     <label
+                        class="text-xs text-slate-400 uppercase tracking-wider block mb-2"
+                        >Email</label
+                     >
+                     <input
+                        id="contact-email"
+                        type="email"
+                        placeholder="you@example.com"
+                        class="form-input"
+                     />
+                  </div>
+               </div>
+               <div class="mb-4">
+                  <label
+                     class="text-xs text-slate-400 uppercase tracking-wider block mb-2"
+                     >Subject</label
+                  >
+                  <input
+                     id="contact-subject"
+                     type="text"
+                     placeholder="Project inquiry"
+                     class="form-input"
+                  />
+               </div>
+               <div class="mb-6">
+                  <label
+                     class="text-xs text-slate-400 uppercase tracking-wider block mb-2"
+                     >Message</label
+                  >
+                  <textarea
+                     id="contact-message"
+                     placeholder="Tell me about your project..."
+                     rows="5"
+                     class="form-input resize-none"
+                  ></textarea>
+               </div>
+               <button type="submit" class="btn-primary">Send Message ✉</button>
+            </form>
+         </div>
+      </section>
+
+      <!-- ===== FOOTER ===== -->
+      <footer
+         class="border-t border-white border-opacity-5 py-8 px-6 flex flex-col md:flex-row items-center justify-between max-w-full"
+      >
+         <div>
+            <p class="text-brand-pink font-bold">
+               &lt;Ishtiak Ahmed Sabbir/&gt;
+            </p>
+            <p class="text-slate-600 text-sm mt-1">
+               © 2026 Ishtiak Ahmed Sabbir. All rights reserved.
+            </p>
+         </div>
+         <div
+            class="mt-4 md:mt-0 w-14 h-14 rounded-full flex items-center justify-center"
+            style="
+               background: radial-gradient(
+                  circle at 30% 30%,
+                  rgba(233, 30, 140, 0.22),
+                  rgba(124, 58, 237, 0.16)
+               );
+               border: 1px solid rgba(233, 30, 140, 0.28);
+               box-shadow: 0 0 30px rgba(233, 30, 140, 0.18);
+            "
+            aria-hidden="true"
+         >
+            <svg
+               width="28"
+               height="28"
+               viewBox="0 0 64 64"
+               fill="none"
+               xmlns="http://www.w3.org/2000/svg"
+            >
+               <path
+                  d="M32 8c4.2 0 7.2 4.6 7.2 10.2 0 1.1-.1 2.1-.4 3.1 2.9-3 7.9-3.8 11.4-1.9 3.2 1.7 4.6 5.7 3.1 9.2-1.5 3.5-5.5 5.7-9.4 5.1 3.6 2.3 5.6 6.8 4.3 10.5-1.3 3.7-5.4 5.9-9.4 5-3.2-.8-5.8-3.2-7.2-6.3-1.4 3.1-4 5.5-7.2 6.3-4 .9-8.1-1.3-9.4-5-1.3-3.7.7-8.2 4.3-10.5-3.9.6-7.9-1.6-9.4-5.1-1.5-3.5-.1-7.5 3.1-9.2 3.5-1.9 8.5-1.1 11.4 1.9-.3-1-.4-2-.4-3.1C24.8 12.6 27.8 8 32 8Z"
+                  fill="rgba(233, 30, 140, 0.22)"
+               />
+               <path
+                  d="M32 16c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6 2.7-6 6-6Z"
+                  fill="#f8fafc"
+                  opacity="0.92"
+               />
+               <circle cx="32" cy="22" r="3" fill="#e91e8c" />
+               <path
+                  d="M32 28v18"
+                  stroke="#7c3aed"
+                  stroke-width="4"
+                  stroke-linecap="round"
+               />
+               <path
+                  d="M32 37c-4.4-2.2-8.2-1.7-11.4 1.4"
+                  stroke="#f8fafc"
+                  stroke-width="3"
+                  stroke-linecap="round"
+               />
+               <path
+                  d="M32 40c4.8-2.8 8.7-2.2 11.8 1.8"
+                  stroke="#f8fafc"
+                  stroke-width="3"
+                  stroke-linecap="round"
+               />
+            </svg>
+         </div>
+      </footer>
+
+      <!-- Smooth nav active toggle script -->
+      <script>
+         const navLinks = document.querySelectorAll('nav a[href^="#"]');
+         const sections = document.querySelectorAll("section[id]");
+         const contactForm = document.getElementById("contact-form");
+         const cursorOrb = document.getElementById("cursor-orb");
+
+         window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach((sec) => {
+               if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+            });
+            navLinks.forEach((link) => {
+               link.classList.remove("nav-active");
+               link.style.padding = "";
+               if (link.getAttribute("href") === "#" + current) {
+                  link.classList.add("nav-active");
+               }
+            });
+         });
+
+         if (window.matchMedia("(pointer: fine)").matches && cursorOrb) {
+            window.addEventListener("mousemove", (event) => {
+               cursorOrb.style.left = `${event.clientX}px`;
+               cursorOrb.style.top = `${event.clientY}px`;
+               cursorOrb.classList.add("is-visible");
+            });
+
+            window.addEventListener("mouseleave", () => {
+               cursorOrb.classList.remove("is-visible");
+            });
+
+            window.addEventListener("mouseenter", () => {
+               cursorOrb.classList.add("is-visible");
+            });
+
+            document
+               .querySelectorAll(
+                  "a, button, input, textarea, select, label, .icon-btn, .btn-primary, .btn-hire, .btn-outline, .arrow-btn, .skill-tag",
+               )
+               .forEach((element) => {
+                  element.addEventListener("mouseenter", () => {
+                     cursorOrb.classList.add("is-hovering");
+                  });
+                  element.addEventListener("mouseleave", () => {
+                     cursorOrb.classList.remove("is-hovering");
+                  });
+               });
+         }
+
+         contactForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const name = document.getElementById("contact-name").value.trim();
+            const email = document.getElementById("contact-email").value.trim();
+            const subjectInput = document
+               .getElementById("contact-subject")
+               .value.trim();
+            const message = document
+               .getElementById("contact-message")
+               .value.trim();
+
+            const recipient = "sabbirac75@gmail.com";
+            const subject = encodeURIComponent(
+               subjectInput ||
+                  `New message from ${name || "portfolio visitor"}`,
+            );
+            const body = encodeURIComponent(
+               `Name: ${name || "Not provided"}\nEmail: ${email || "Not provided"}\n\nMessage:\n${message || "No message provided"}`,
+            );
+
+            const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${subject}&body=${body}`;
+            window.open(gmailComposeUrl, "_blank", "noopener,noreferrer");
+            alert(
+               "Message prepared successfully. Please review and send it from Gmail.",
+            );
+            contactForm.reset();
+         });
+      </script>
+   </body>
+</html>
