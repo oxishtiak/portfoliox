@@ -586,6 +586,120 @@
                display: none !important;
             }
          }
+
+         .chatbot-toggler {
+            position: fixed;
+            right: 28px;
+            bottom: 28px;
+            z-index: 9990;
+            display: flex;
+            width: 56px;
+            height: 56px;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #e91e8c, #7c3aed);
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(233, 30, 140, 0.4);
+            transition:
+               transform 0.25s ease,
+               box-shadow 0.25s ease;
+         }
+         .chatbot-toggler:hover {
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 14px 36px rgba(233, 30, 140, 0.55);
+         }
+
+         .chatbot-window {
+            position: fixed;
+            right: 28px;
+            bottom: 96px;
+            z-index: 9990;
+            display: flex;
+            width: 360px;
+            max-width: calc(100vw - 40px);
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(233, 30, 140, 0.35);
+            border-radius: 1.25rem;
+            background: rgba(15, 17, 35, 0.96);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(16px);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(16px) scale(0.96);
+            visibility: hidden;
+            transition:
+               opacity 0.25s ease,
+               transform 0.25s ease,
+               visibility 0s linear 0.25s;
+         }
+         .chatbot-window.is-open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+            visibility: visible;
+            transition-delay: 0s;
+         }
+
+         .chat-messages {
+            display: flex;
+            height: 300px;
+            flex-direction: column;
+            gap: 0.75rem;
+            overflow-y: auto;
+            padding: 1rem;
+         }
+
+         .chat-msg {
+            max-width: 82%;
+            overflow-wrap: anywhere;
+            border-radius: 1rem;
+            padding: 0.65rem 0.9rem;
+            font-size: 0.85rem;
+            line-height: 1.45;
+         }
+         .chat-msg.bot {
+            align-self: flex-start;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom-left-radius: 0.25rem;
+            background: rgba(255, 255, 255, 0.06);
+            color: #e2e8f0;
+         }
+         .chat-msg.user {
+            align-self: flex-end;
+            border-bottom-right-radius: 0.25rem;
+            background: linear-gradient(135deg, #e91e8c, #a21caf);
+            color: #fff;
+         }
+
+         .chat-chip {
+            border: 1px solid rgba(233, 30, 140, 0.4);
+            border-radius: 9999px;
+            background: rgba(124, 58, 237, 0.18);
+            padding: 0.28rem 0.65rem;
+            color: #f8fafc;
+            font-size: 0.72rem;
+            transition:
+               background 0.2s,
+               transform 0.2s;
+         }
+         .chat-chip:hover {
+            transform: translateY(-1px);
+            background: rgba(233, 30, 140, 0.35);
+         }
+
+         @media (max-width: 480px) {
+            .chatbot-toggler {
+               right: 20px;
+               bottom: 20px;
+            }
+            .chatbot-window {
+               right: 20px;
+               bottom: 88px;
+            }
+         }
       </style>
    </head>
    <body>
@@ -2548,6 +2662,132 @@
          </div>
       </footer>
 
+      <!-- ===== CHATBOT WIDGET ===== -->
+      <button
+         id="chatbot-toggler"
+         class="chatbot-toggler"
+         type="button"
+         aria-label="Chat with Ishtiak's AI"
+         aria-controls="chatbot-window"
+         aria-expanded="false"
+      >
+         <svg
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+         >
+            <path
+               d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+            ></path>
+         </svg>
+      </button>
+
+      <div
+         id="chatbot-window"
+         class="chatbot-window"
+         aria-label="Portfolio assistant"
+         aria-hidden="true"
+      >
+         <div
+            class="px-4 py-3 flex items-center justify-between border-b border-white/10"
+            style="background: linear-gradient(135deg, rgba(233,30,140,0.2), rgba(124,58,237,0.2))"
+         >
+            <div class="flex items-center gap-2.5">
+               <span
+                  class="w-2.5 h-2.5 rounded-full bg-brand-pink animate-pulse"
+                  aria-hidden="true"
+               ></span>
+               <div>
+                  <h4 class="text-white font-bold text-sm">
+                     Ask About Ishtiak
+                  </h4>
+                  <p class="text-slate-400 text-[11px]">
+                     Portfolio Assistant • Online
+                  </p>
+               </div>
+            </div>
+            <button
+               id="chatbot-close"
+               class="text-slate-400 hover:text-white text-lg leading-none"
+               type="button"
+               aria-label="Close chat"
+            >
+               &times;
+            </button>
+         </div>
+
+         <div
+            id="chat-messages"
+            class="chat-messages"
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions"
+         >
+            <div class="chat-msg bot">
+               Hi! 👋 I'm Ishtiak's virtual assistant. Ask me anything about
+               his <strong>projects</strong>, <strong>thesis</strong>,
+               <strong>skills</strong>, or <strong>contact details</strong>!
+            </div>
+         </div>
+
+         <div
+            class="px-3 py-2 flex flex-wrap gap-1.5 border-t border-white/5 bg-black/20"
+            aria-label="Suggested questions"
+         >
+            <button
+               type="button"
+               class="chat-chip"
+               data-q="Tell me about your thesis"
+            >
+               🎓 Thesis
+            </button>
+            <button
+               type="button"
+               class="chat-chip"
+               data-q="What are your top skills?"
+            >
+               💻 Skills
+            </button>
+            <button
+               type="button"
+               class="chat-chip"
+               data-q="Show recent projects"
+            >
+               🚀 Projects
+            </button>
+            <button
+               type="button"
+               class="chat-chip"
+               data-q="How can I contact you?"
+            >
+               📬 Contact
+            </button>
+         </div>
+
+         <form id="chat-form" class="p-3 border-t border-white/10 flex gap-2">
+            <input
+               type="text"
+               id="chat-input"
+               placeholder="Ask a question..."
+               class="form-input text-sm py-2 px-3"
+               autocomplete="off"
+               aria-label="Ask the portfolio assistant a question"
+               required
+            />
+            <button
+               type="submit"
+               class="px-4 py-2 rounded-xl font-semibold text-white text-sm"
+               style="background: linear-gradient(135deg, #e91e8c, #a21caf)"
+            >
+               Send
+            </button>
+         </form>
+      </div>
+
       <!-- Smooth nav active toggle script -->
       <script>
          const navLinks = document.querySelectorAll('nav a[href^="#"]');
@@ -2668,6 +2908,157 @@
                   });
                });
          }
+
+         const chatToggler = document.getElementById("chatbot-toggler");
+         const chatWindow = document.getElementById("chatbot-window");
+         const chatClose = document.getElementById("chatbot-close");
+         const chatForm = document.getElementById("chat-form");
+         const chatInput = document.getElementById("chat-input");
+         const chatMessages = document.getElementById("chat-messages");
+
+         const setChatOpen = (isOpen) => {
+            chatWindow.classList.toggle("is-open", isOpen);
+            chatWindow.setAttribute("aria-hidden", String(!isOpen));
+            chatToggler.setAttribute("aria-expanded", String(isOpen));
+            if (isOpen) chatInput.focus();
+            else chatToggler.focus();
+         };
+
+         chatToggler.addEventListener("click", () => {
+            setChatOpen(!chatWindow.classList.contains("is-open"));
+         });
+         chatClose.addEventListener("click", () => setChatOpen(false));
+
+         const getBotReply = (query) => {
+            const q = query.toLowerCase();
+
+            if (q.match(/\b(hi|hello|hey|salam|assalamu)\b/)) {
+               return "Hello! 👋 How can I help you learn more about Ishtiak Ahmed Sabbir today?";
+            }
+            if (
+               q.includes("thesis") ||
+               q.includes("research") ||
+               q.includes("banglabert") ||
+               q.includes("roberta")
+            ) {
+               return "Ishtiak's Final Year Thesis is <strong>Multi-Issue Detection from Bangla Customer Complaints</strong>. He built a multilabel classifier on a novel 4,082-sample, 8-category dataset using <strong>Python, BanglaBERT, and XLM-RoBERTa</strong>.";
+            }
+            if (
+               q.includes("planet") ||
+               q.includes("3d") ||
+               q.includes("three") ||
+               q.includes("recent") ||
+               q.includes("project") ||
+               q.includes("bizbot") ||
+               q.includes("compiler")
+            ) {
+               return "His featured projects include:<br>• <strong>Our Burning Planet:</strong> Interactive 3D WebGL site (React, Three.js, GSAP)<br>• <strong>Bangla NLP Thesis:</strong> Multilabel complaint classifier<br>• <strong>Bizbot:</strong> Bangla AI business assistant<br>• Plus a <strong>Pac-Man Game (C++/OpenGL)</strong>, <strong>Child Care System (Django/SQL)</strong>, and an <strong>IoT Smart Irrigation System</strong>!";
+            }
+            if (
+               q.includes("skill") ||
+               q.includes("tech") ||
+               q.includes("language") ||
+               q.includes("stack") ||
+               q.includes("know")
+            ) {
+               return "Ishtiak works with <strong>Python, Java, C++, and JavaScript</strong>. For web &amp; 3D, he uses <strong>React, Three.js, GSAP, Tailwind CSS, and Django</strong>. In AI/NLP, he specializes in <strong>BanglaBERT, XLM-RoBERTa, and Machine Learning</strong>, alongside <strong>SQL, Git, Cisco, and OpenGL</strong>.";
+            }
+            if (
+               q.includes("experience") ||
+               q.includes("work") ||
+               q.includes("job") ||
+               q.includes("intern") ||
+               q.includes("nexora") ||
+               q.includes("eutropia")
+            ) {
+               return "He currently works in <strong>IT Support &amp; Student Counselling at Nexora Geo Prime</strong> (Oct 2026–Present). Previously, he was a <strong>Backend Developer Intern at Eutropia-IT</strong> (Django, Tailwind &amp; REST APIs) and a Teacher at SAFE School &amp; College.";
+            }
+            if (
+               q.includes("education") ||
+               q.includes("university") ||
+               q.includes("uap") ||
+               q.includes("cgpa") ||
+               q.includes("study") ||
+               q.includes("degree") ||
+               q.includes("hsc") ||
+               q.includes("ssc")
+            ) {
+               return "Ishtiak earned his <strong>B.Sc. in Computer Science &amp; Engineering from the University of Asia Pacific (UAP)</strong> in July 2026 with a <strong>CGPA of 3.9</strong>. He also achieved a GPA of 4.78 in HSC and 4.56 in SSC.";
+            }
+            if (
+               q.includes("github") ||
+               q.includes("linkedin") ||
+               q.includes("social") ||
+               q.includes("profile") ||
+               q.includes("link")
+            ) {
+               return "You can check out his profiles here:<br>🐙 <a href='https://github.com/oxishtiak' target='_blank' rel='noopener noreferrer' class='underline text-brand-pink'>GitHub (oxishtiak)</a><br>💼 <a href='https://www.linkedin.com/in/sabbir-ahmed-0777852ba/' target='_blank' rel='noopener noreferrer' class='underline text-brand-pink'>LinkedIn Profile</a>";
+            }
+            if (
+               q.includes("cv") ||
+               q.includes("resume") ||
+               q.includes("download")
+            ) {
+               return "You can download Ishtiak's latest CV directly from the <strong>Download CV</strong> button at the top of the page, or reach out via email at <strong>sabbirac75@gmail.com</strong>!";
+            }
+            if (
+               q.includes("available") ||
+               q.includes("role") ||
+               q.includes("position") ||
+               q.includes("opportunity") ||
+               q.includes("looking for")
+            ) {
+               return "Yes! Ishtiak is actively open to <strong>Software Engineer, Full-Stack Web Developer, and AI/NLP</strong> opportunities (full-time or freelance).";
+            }
+            if (
+               q.includes("contact") ||
+               q.includes("email") ||
+               q.includes("phone") ||
+               q.includes("hire") ||
+               q.includes("location") ||
+               q.includes("number")
+            ) {
+               return "You can reach Ishtiak at:<br>📧 <strong>sabbirac75@gmail.com</strong> (or 22101044@uap-bd.edu)<br>📞 <strong>+8801518962868</strong><br>📍 Dhanmondi, Dhaka, Bangladesh.";
+            }
+            if (
+               q.includes("who") ||
+               q.includes("about") ||
+               q.includes("ishtiak") ||
+               q.includes("sabbir")
+            ) {
+               return "<strong>Ishtiak Ahmed Sabbir</strong> is a CSE graduate from UAP (CGPA 3.9), passionate about full-stack software development, interactive 3D web apps, and Bangla NLP research.";
+            }
+            return "That's a great question! You can ask me about Ishtiak's <strong>Thesis, Projects, Skills, Experience, Education, GitHub/LinkedIn, CV,</strong> or <strong>Contact Info</strong>—or send him a message using the form below!";
+         };
+
+         const appendChatMessage = (text, sender) => {
+            const message = document.createElement("div");
+            message.className = `chat-msg ${sender}`;
+            if (sender === "user") message.textContent = text;
+            else message.innerHTML = text;
+            chatMessages.appendChild(message);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+         };
+
+         const handleUserQuery = (text) => {
+            if (!text || !text.trim()) return;
+            appendChatMessage(text.trim(), "user");
+            window.setTimeout(() => {
+               appendChatMessage(getBotReply(text), "bot");
+            }, 350);
+         };
+
+         chatForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            handleUserQuery(chatInput.value);
+            chatInput.value = "";
+         });
+
+         document.querySelectorAll(".chat-chip").forEach((chip) => {
+            chip.addEventListener("click", () => {
+               handleUserQuery(chip.getAttribute("data-q"));
+            });
+         });
 
          contactForm.addEventListener("submit", (event) => {
             event.preventDefault();
