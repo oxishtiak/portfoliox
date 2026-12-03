@@ -3,19 +3,35 @@
    <head>
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <meta name="theme-color" content="#fbf5ea" />
       <title>Ishtiak Ahmed Sabbir | Portfolio</title>
       <script src="https://cdn.tailwindcss.com"></script>
       <script>
          tailwind.config = {
+            darkMode: "class",
             theme: {
                extend: {
                   colors: {
                      brand: {
-                        pink: "#e91e8c",
-                        purple: "#7c3aed",
-                        dark: "#0a0a14",
-                        card: "#0f1123",
-                        cardAlt: "#131629",
+                        ink: "rgb(var(--c-ink) / <alpha-value>)",
+                        brown: "rgb(var(--c-brown) / <alpha-value>)",
+                        cocoa: "rgb(var(--c-cocoa) / <alpha-value>)",
+                        muted: "rgb(var(--c-muted) / <alpha-value>)",
+                        blue: "rgb(var(--c-blue) / <alpha-value>)",
+                        "blue-deep": "rgb(var(--c-blue-deep) / <alpha-value>)",
+                        "blue-soft": "rgb(var(--c-blue-soft) / <alpha-value>)",
+                        cream: "rgb(var(--c-bg) / <alpha-value>)",
+                        "cream-alt": "rgb(var(--c-bg-alt) / <alpha-value>)",
+                        sand: "rgb(var(--c-border) / <alpha-value>)",
+                        white: "rgb(var(--c-surface) / <alpha-value>)",
+                        scrim: "rgb(var(--c-scrim) / <alpha-value>)",
+                        "on-accent": "rgb(var(--c-on-accent) / <alpha-value>)",
+                        /* aliases kept for compatibility */
+                        pink: "rgb(var(--c-accent) / <alpha-value>)",
+                        purple: "rgb(var(--c-caramel) / <alpha-value>)",
+                        dark: "rgb(var(--c-bg) / <alpha-value>)",
+                        card: "rgb(var(--c-surface) / <alpha-value>)",
+                        "card-alt": "rgb(var(--c-bg-alt) / <alpha-value>)",
                      },
                   },
                   fontFamily: {
@@ -25,6 +41,29 @@
             },
          };
       </script>
+      <script>
+         // Apply the saved/system theme before first paint to avoid a flash.
+         (() => {
+            try {
+               const saved = localStorage.getItem("theme");
+               const isDark = saved
+                  ? saved === "dark"
+                  : window.matchMedia("(prefers-color-scheme: dark)").matches;
+               document.documentElement.classList.toggle("dark", isDark);
+               document.documentElement.dataset.theme = isDark
+                  ? "dark"
+                  : "light";
+               const meta = document.querySelector('meta[name="theme-color"]');
+               if (meta)
+                  meta.setAttribute(
+                     "content",
+                     isDark ? "#17120f" : "#fbf5ea",
+                  );
+            } catch (error) {
+               /* localStorage can be unavailable; light theme still renders */
+            }
+         })();
+      </script>
       <link
          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
          rel="stylesheet"
@@ -32,17 +71,88 @@
       <style>
          :root {
             --site-cursor-size: 54px;
+
+            /* Theme palette — light (warm cream + baby blue) */
+            color-scheme: light;
+            --c-bg: 251 245 234;
+            --c-bg-alt: 244 232 214;
+            --c-bg-end: 247 237 222;
+            --c-surface: 255 253 248;
+            --c-surface-2: 244 232 214;
+            --c-ink: 53 38 31;
+            --c-brown: 107 78 61;
+            --c-cocoa: 125 100 84;
+            --c-muted: 155 133 115;
+            --c-border: 228 210 187;
+            --c-blue: 159 211 230;
+            --c-blue-deep: 58 116 140;
+            --c-blue-soft: 220 239 246;
+            --c-blue-pale: 215 237 245;
+            --c-accent: 76 143 168;
+            --c-caramel: 176 125 90;
+            --c-scrim: 53 38 31;
+            --c-on-accent: 53 38 31;
+            --c-shadow: 53 38 31;
+            --c-highlight: 255 253 248;
+         }
+
+         /* Theme palette — dark (warm espresso + brighter baby blue) */
+         html.dark {
+            color-scheme: dark;
+            --c-bg: 23 18 15;
+            --c-bg-alt: 32 25 21;
+            --c-bg-end: 28 22 18;
+            --c-surface: 42 33 27;
+            --c-surface-2: 51 40 32;
+            --c-ink: 246 236 223;
+            --c-brown: 220 196 171;
+            --c-cocoa: 195 173 150;
+            --c-muted: 154 132 113;
+            --c-border: 75 59 48;
+            --c-blue: 143 208 232;
+            --c-blue-deep: 166 216 234;
+            --c-blue-soft: 34 52 61;
+            --c-blue-pale: 185 226 239;
+            --c-accent: 120 180 205;
+            --c-caramel: 210 161 118;
+            --c-scrim: 0 0 0;
+            --c-on-accent: 23 18 15;
+            --c-shadow: 0 0 0;
+            --c-highlight: 255 253 248;
          }
 
          html {
             scroll-behavior: smooth;
          }
+
          body {
-            background-color: #0a0a14;
-            color: #e2e8f0;
+            transition:
+               background-color 0.4s ease,
+               color 0.4s ease;
+         }
+         body {
+            background-color: rgb(var(--c-bg));
+            background-image:
+               radial-gradient(
+                  circle at 12% -5%,
+                  rgb(var(--c-blue) / 0.42),
+                  transparent 34rem
+               ),
+               radial-gradient(
+                  circle at 88% 6%,
+                  rgb(var(--c-border) / 0.52),
+                  transparent 30rem
+               );
+            background-attachment: fixed;
+            color: rgb(var(--c-ink));
             font-family: "Inter", sans-serif;
             position: relative;
             overflow-x: hidden;
+         }
+
+         ::selection {
+            background: rgb(var(--c-blue) / 0.72);
+            color: rgb(var(--c-on-accent));
          }
 
          @media (pointer: fine) {
@@ -80,20 +190,19 @@
                background 0.18s ease,
                box-shadow 0.18s ease,
                border-color 0.18s ease;
-            /* border: 1px solid rgba(233, 30, 140, 0.35); */
+            /* border: 1px solid rgb(var(--c-accent) / 0.35); */
             background: radial-gradient(
                circle at 35% 30%,
-               rgba(255, 255, 255, 0.95),
-               rgba(255, 255, 255, 0.2) 22%,
-               rgba(124, 58, 237, 0.12) 55%,
-               rgba(233, 30, 140, 0.08) 100%
+               rgb(var(--c-highlight) / 0.95),
+               rgb(var(--c-blue) / 0.42) 28%,
+               rgb(var(--c-blue) / 0.16) 64%,
+               rgb(var(--c-blue) / 0.02) 100%
             );
             box-shadow:
-               0 0 0 1px rgba(124, 58, 237, 0.1),
-               0 0 24px rgba(233, 30, 140, 0.16);
+               0 0 0 1px rgb(var(--c-accent) / 0.22),
+               0 0 30px rgb(var(--c-accent) / 0.18);
             backdrop-filter: blur(4px);
             opacity: 0;
-            mix-blend-mode: screen;
          }
 
          .cursor-orb::before {
@@ -101,8 +210,8 @@
             position: absolute;
             inset: 15px;
             border-radius: inherit;
-            background: rgba(10, 10, 20, 0.2);
-            border: 2px solid rgba(233, 30, 140, 0.7);
+            background: rgb(var(--c-bg) / 0.35);
+            border: 2px solid rgb(var(--c-accent) / 0.72);
             transform: rotate(-18deg);
             clip-path: polygon(
                18% 18%,
@@ -123,8 +232,8 @@
             left: 8px;
             top: 8px;
             border-radius: 9999px;
-            background: linear-gradient(135deg, #f8fafc, #e91e8c);
-            box-shadow: 0 0 10px rgba(233, 30, 140, 0.55);
+            background: linear-gradient(135deg, #fffdf8, rgb(var(--c-accent)));
+            box-shadow: 0 0 10px rgb(var(--c-accent) / 0.55);
          }
 
          .cursor-orb.is-visible {
@@ -133,10 +242,10 @@
 
          .cursor-orb.is-hovering {
             transform: translate(-50%, -50%) scale(1.22);
-            border-color: rgba(233, 30, 140, 0.6);
+            border-color: rgb(var(--c-accent) / 0.6);
             box-shadow:
-               0 0 0 1px rgba(124, 58, 237, 0.14),
-               0 0 34px rgba(233, 30, 140, 0.28);
+               0 0 0 1px rgb(var(--c-caramel) / 0.14),
+               0 0 34px rgb(var(--c-accent) / 0.28);
          }
 
          /* Floating effect layer */
@@ -150,26 +259,27 @@
          .fx-ball {
             position: absolute;
             border-radius: 9999px;
-            filter: blur(1px);
-            opacity: 0.45;
+            filter: blur(14px);
+            opacity: 0.3;
+            mix-blend-mode: multiply;
             animation-timing-function: ease-in-out;
             animation-iteration-count: infinite;
          }
          .fx-ball.pink {
             background: radial-gradient(
                circle at 30% 30%,
-               rgba(251, 113, 182, 0.95),
-               rgba(233, 30, 140, 0.15)
+               rgb(var(--c-blue) / 0.95),
+               rgb(var(--c-accent) / 0.15)
             );
-            box-shadow: 0 0 40px rgba(233, 30, 140, 0.35);
+            box-shadow: 0 0 40px rgb(var(--c-accent) / 0.35);
          }
          .fx-ball.purple {
             background: radial-gradient(
                circle at 30% 30%,
-               rgba(196, 181, 253, 0.9),
-               rgba(124, 58, 237, 0.12)
+               rgb(var(--c-border) / 0.9),
+               rgb(var(--c-caramel) / 0.12)
             );
-            box-shadow: 0 0 40px rgba(124, 58, 237, 0.35);
+            box-shadow: 0 0 40px rgb(var(--c-caramel) / 0.35);
          }
          .b1 {
             width: 190px;
@@ -231,52 +341,155 @@
 
          /* Gradient backgrounds */
          .hero-bg {
-            background: radial-gradient(
-               ellipse 80% 60% at 50% 0%,
-               rgba(124, 58, 237, 0.35) 0%,
-               rgba(233, 30, 140, 0.12) 40%,
-               #0a0a14 70%
+            background:
+               radial-gradient(
+                  ellipse 78% 62% at 50% -8%,
+                  rgb(var(--c-blue) / 0.66) 0%,
+                  rgb(var(--c-blue-soft) / 0.32) 38%,
+                  transparent 72%
+               ),
+               radial-gradient(
+                  ellipse 54% 48% at 86% 14%,
+                  rgb(var(--c-border) / 0.62) 0%,
+                  transparent 66%
+               ),
+               linear-gradient(180deg, rgb(var(--c-bg)) 0%, rgb(var(--c-bg)) 58%, rgb(var(--c-bg-end)) 100%);
+            overflow: hidden;
+         }
+
+         .hero-bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image: radial-gradient(
+               circle,
+               rgb(var(--c-brown) / 0.16) 1px,
+               transparent 1px
             );
+            background-size: 26px 26px;
+            mask-image: radial-gradient(
+               ellipse 60% 55% at 50% 20%,
+               #000 0%,
+               transparent 72%
+            );
+            opacity: 0.45;
          }
 
          /* Nav active */
          .nav-active {
-            background: linear-gradient(135deg, #e91e8c, #a21caf);
-            color: #fff;
+            background: linear-gradient(135deg, rgb(var(--c-blue)), rgb(var(--c-blue-pale)));
+            color: rgb(var(--c-on-accent));
             border-radius: 9999px;
             padding: 0.4rem 1.2rem;
+            box-shadow:
+               0 6px 18px rgb(var(--c-accent) / 0.2),
+               inset 0 1px 0 rgb(var(--c-surface) / 0.65);
          }
 
          .nav-logo,
          .nav-logo.nav-active {
             background: transparent !important;
-            color: #e91e8c !important;
+            color: rgb(var(--c-blue-deep)) !important;
             border-radius: 0;
             padding: 0 !important;
          }
 
          /* Gradient border cards */
          .grad-border {
-            border: 1px solid rgba(124, 58, 237, 0.3);
+            position: relative;
+            background:
+               linear-gradient(
+                  135deg,
+                  rgb(var(--c-surface) / 0.78),
+                  rgb(var(--c-surface) / 0.42)
+               );
+            border: 1px solid rgb(var(--c-border) / 0.85);
+            border-radius: 1rem;
+            box-shadow:
+               0 1px 0 rgb(var(--c-surface) / 0.65) inset,
+               0 18px 50px -30px rgb(var(--c-shadow) / 0.35);
+            backdrop-filter: blur(12px);
             transition:
-               transform 0.28s ease,
-               box-shadow 0.28s ease,
-               border-color 0.28s ease;
+               transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+               box-shadow 0.35s ease,
+               border-color 0.35s ease;
+         }
+         .grad-border::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(
+               140deg,
+               rgb(var(--c-blue) / 0.95),
+               rgb(var(--c-border) / 0.2) 42%,
+               rgb(var(--c-caramel) / 0.55)
+            );
+            -webkit-mask:
+               linear-gradient(#000 0 0) content-box,
+               linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
          }
          .grad-border:hover {
-            transform: translateY(-6px);
-            border-color: rgba(233, 30, 140, 0.55);
-            box-shadow: 0 14px 40px rgba(124, 58, 237, 0.22);
+            transform: translateY(-7px);
+            border-color: rgb(var(--c-accent) / 0.5);
+            box-shadow:
+               0 2px 0 rgb(var(--c-surface) / 0.7) inset,
+               0 26px 60px -26px rgb(var(--c-accent) / 0.5);
+         }
+         .grad-border:hover::before {
+            opacity: 1;
          }
          .grad-border-pink {
-            border: 1px dashed rgba(233, 30, 140, 0.5);
+            border: 1px dashed rgb(var(--c-accent) / 0.5);
          }
 
          /* Animated avatar circle */
+         @property --ring-angle {
+            syntax: "<angle>";
+            initial-value: 0deg;
+            inherits: false;
+         }
+
          .avatar-ring {
-            background: linear-gradient(135deg, #e91e8c, #7c3aed);
-            padding: 3px;
+            background: conic-gradient(
+               from var(--ring-angle, 0deg),
+               rgb(var(--c-blue)),
+               #fffdf8,
+               rgb(var(--c-caramel)),
+               #dceff6,
+               rgb(var(--c-blue))
+            );
+            padding: 4px;
             border-radius: 9999px;
+            box-shadow:
+               0 22px 50px -18px rgb(var(--c-accent) / 0.55),
+               0 0 0 6px rgb(var(--c-highlight) / 0.55);
+            animation:
+               ringSpin 10s linear infinite,
+               avatarFloat 7s ease-in-out infinite;
+         }
+
+         @keyframes ringSpin {
+            to {
+               --ring-angle: 360deg;
+            }
+         }
+
+         @keyframes avatarFloat {
+            0%,
+            100% {
+               transform: translateY(0);
+            }
+            50% {
+               transform: translateY(-8px);
+            }
          }
 
          /* Timeline line */
@@ -284,181 +497,239 @@
             width: 2px;
             background: linear-gradient(
                to bottom,
-               #e91e8c,
-               #7c3aed,
+               rgb(var(--c-accent)),
+               rgb(var(--c-caramel)),
                transparent
             );
          }
 
          /* Pill tags */
          .skill-tag {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgb(var(--c-surface) / 0.8);
+            border: 1px solid rgb(var(--c-border) / 0.85);
             border-radius: 9999px;
             padding: 0.25rem 0.75rem;
             font-size: 0.8rem;
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
-            color: #cbd5e1;
+            color: rgb(var(--c-brown));
+            box-shadow: 0 6px 16px -12px rgb(var(--c-shadow) / 0.5);
             transition:
                transform 0.22s ease,
                border-color 0.22s ease,
-               color 0.22s ease;
+               color 0.22s ease,
+               box-shadow 0.22s ease;
          }
          .skill-tag:hover {
             transform: translateY(-3px) scale(1.03);
-            border-color: rgba(233, 30, 140, 0.65);
-            color: #f8fafc;
+            border-color: rgb(var(--c-accent) / 0.65);
+            color: rgb(var(--c-ink));
+            box-shadow: 0 10px 22px -12px rgb(var(--c-accent) / 0.55);
          }
 
          /* Stat cards */
          .stat-card {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgb(var(--c-surface) / 0.72);
+            border: 1px solid rgb(var(--c-border) / 0.65);
             border-radius: 1rem;
+            backdrop-filter: blur(10px);
+            box-shadow:
+               0 1px 0 rgb(var(--c-surface) / 0.75) inset,
+               0 14px 32px -24px rgb(var(--c-shadow) / 0.5);
             transition:
-               transform 0.25s ease,
-               border-color 0.25s ease;
+               transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+               border-color 0.28s ease,
+               box-shadow 0.28s ease;
          }
          .stat-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(233, 30, 140, 0.5);
+            transform: translateY(-6px);
+            border-color: rgb(var(--c-accent) / 0.5);
+            box-shadow: 0 20px 40px -24px rgb(var(--c-accent) / 0.55);
          }
 
          /* Section label pill */
          .section-label {
             display: inline-block;
-            border: 1px solid rgba(233, 30, 140, 0.5);
-            color: #e91e8c;
+            border: 1px solid rgb(var(--c-accent) / 0.42);
+            color: rgb(var(--c-blue-deep));
             font-size: 0.7rem;
             letter-spacing: 0.15em;
-            font-weight: 600;
-            padding: 0.3rem 1rem;
+            font-weight: 700;
+            padding: 0.35rem 1.05rem;
             border-radius: 9999px;
             margin-bottom: 1rem;
+            background:
+               linear-gradient(
+                  120deg,
+                  rgb(var(--c-blue-soft) / 0.85),
+                  rgb(var(--c-surface) / 0.6)
+               );
+            box-shadow:
+               0 6px 18px -12px rgb(var(--c-accent) / 0.5),
+               inset 0 1px 0 rgb(var(--c-surface) / 0.8);
          }
 
          /* Input fields */
          .form-input {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgb(var(--c-surface) / 0.82);
+            border: 1px solid rgb(var(--c-border) / 0.85);
             border-radius: 0.75rem;
             padding: 0.75rem 1rem;
-            color: #e2e8f0;
+            color: rgb(var(--c-ink));
             width: 100%;
             outline: none;
-            transition: border-color 0.2s;
+            transition:
+               border-color 0.2s,
+               box-shadow 0.2s,
+               background 0.2s;
          }
          .form-input:focus {
-            border-color: #e91e8c;
+            border-color: rgb(var(--c-accent));
+            background: rgb(var(--c-surface));
+            box-shadow:
+               0 0 0 3px rgb(var(--c-blue) / 0.35),
+               0 10px 24px -18px rgb(var(--c-accent) / 0.55);
          }
          .form-input::placeholder {
-            color: #475569;
+            color: rgb(var(--c-muted));
+         }
+         /* Keep browser autofill surfaces in step with the theme. */
+         .form-input:-webkit-autofill,
+         .form-input:-webkit-autofill:hover,
+         .form-input:-webkit-autofill:focus {
+            -webkit-text-fill-color: rgb(var(--c-ink));
+            caret-color: rgb(var(--c-ink));
+            -webkit-box-shadow: 0 0 0 1000px rgb(var(--c-surface)) inset;
+            box-shadow: 0 0 0 1000px rgb(var(--c-surface)) inset;
+            transition: background-color 9999s ease-out 0s;
          }
 
          /* Send button */
          .btn-primary {
-            background: linear-gradient(135deg, #e91e8c, #a21caf);
+            background: linear-gradient(135deg, rgb(var(--c-blue)) 0%, #c9e8f2 55%, #e4d2bb 100%);
             border-radius: 9999px;
             padding: 0.9rem 2rem;
-            font-weight: 600;
-            color: #fff;
-            border: none;
+            font-weight: 700;
+            color: rgb(var(--c-on-accent));
+            border: 1px solid rgb(var(--c-surface) / 0.65);
             cursor: pointer;
             width: 100%;
             font-size: 1rem;
+            box-shadow:
+               0 12px 26px -14px rgb(var(--c-accent) / 0.75),
+               inset 0 1px 0 rgb(var(--c-surface) / 0.75);
             transition:
-               opacity 0.2s,
-               transform 0.2s ease,
-               box-shadow 0.2s ease;
+               transform 0.25s ease,
+               box-shadow 0.25s ease,
+               filter 0.25s ease;
          }
          .btn-primary:hover {
-            opacity: 0.9;
+            filter: brightness(1.03) saturate(1.05);
             transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(233, 30, 140, 0.35);
+            box-shadow:
+               0 18px 34px -14px rgb(var(--c-accent) / 0.85),
+               inset 0 1px 0 rgb(var(--c-surface) / 0.85);
          }
 
          /* Hire Me button */
          .btn-hire {
-            border: 1px solid #e91e8c;
+            border: 1px solid rgb(var(--c-accent) / 0.6);
             border-radius: 9999px;
             padding: 0.45rem 1.2rem;
-            color: #e91e8c;
+            color: rgb(var(--c-blue-deep));
             font-size: 0.875rem;
-            font-weight: 500;
-            background: transparent;
+            font-weight: 600;
+            background: rgb(var(--c-surface) / 0.55);
             cursor: pointer;
+            backdrop-filter: blur(8px);
             transition:
-               all 0.2s,
-               transform 0.2s ease;
+               background 0.2s,
+               color 0.2s,
+               border-color 0.2s,
+               transform 0.2s ease,
+               box-shadow 0.2s ease;
          }
          .btn-hire:hover {
-            background: #e91e8c;
-            color: #fff;
+            background: linear-gradient(135deg, rgb(var(--c-blue)), rgb(var(--c-blue-pale)));
+            border-color: rgb(var(--c-accent) / 0.4);
+            color: rgb(var(--c-on-accent));
             transform: translateY(-2px);
+            box-shadow: 0 12px 26px -16px rgb(var(--c-accent) / 0.75);
          }
 
          /* View work btn */
          .btn-outline {
-            border: 1px solid rgba(255, 255, 255, 0.25);
+            border: 1px solid rgb(var(--c-brown) / 0.3);
             border-radius: 9999px;
             padding: 0.7rem 1.8rem;
-            color: #e2e8f0;
-            font-weight: 500;
-            background: transparent;
+            color: rgb(var(--c-ink));
+            font-weight: 600;
+            background: rgb(var(--c-surface) / 0.42);
+            backdrop-filter: blur(8px);
             cursor: pointer;
             transition:
-               all 0.2s,
-               transform 0.2s ease;
+               background 0.2s,
+               border-color 0.2s,
+               color 0.2s,
+               transform 0.2s ease,
+               box-shadow 0.2s ease;
          }
          .btn-outline:hover {
-            border-color: #e91e8c;
-            color: #e91e8c;
+            border-color: rgb(var(--c-accent) / 0.6);
+            color: rgb(var(--c-blue-deep));
+            background: rgb(var(--c-blue-soft) / 0.72);
             transform: translateY(-2px);
+            box-shadow: 0 12px 26px -18px rgb(var(--c-accent) / 0.7);
          }
 
          /* Contact icon btn */
          .icon-btn {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgb(var(--c-surface) / 0.8);
+            border: 1px solid rgb(var(--c-border) / 0.75);
             border-radius: 0.6rem;
             width: 2.5rem;
             height: 2.5rem;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: #94a3b8;
+            color: rgb(var(--c-brown));
             transition:
-               all 0.2s,
-               transform 0.2s ease;
+               background 0.2s,
+               border-color 0.2s,
+               color 0.2s,
+               transform 0.2s ease,
+               box-shadow 0.2s ease;
             cursor: pointer;
          }
          .icon-btn:hover {
-            border-color: #e91e8c;
-            color: #e91e8c;
+            border-color: rgb(var(--c-accent) / 0.6);
+            color: rgb(var(--c-blue-deep));
+            background: rgb(var(--c-blue-soft) / 0.7);
             transform: translateY(-2px);
+            box-shadow: 0 10px 20px -14px rgb(var(--c-accent) / 0.65);
          }
 
          /* Arrow btn on project cards */
          .arrow-btn {
-            background: linear-gradient(135deg, #e91e8c, #a21caf);
+            background: linear-gradient(135deg, rgb(var(--c-blue)), rgb(var(--c-blue-pale)));
             border-radius: 9999px;
             width: 2.2rem;
             height: 2.2rem;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: #fff;
+            color: rgb(var(--c-on-accent));
             font-size: 1rem;
             cursor: pointer;
+            box-shadow: inset 0 1px 0 rgb(var(--c-surface) / 0.75);
             transition:
                transform 0.22s ease,
                box-shadow 0.22s ease;
          }
          .arrow-btn:hover {
             transform: translateY(-2px) rotate(8deg) scale(1.04);
-            box-shadow: 0 10px 24px rgba(233, 30, 140, 0.35);
+            box-shadow: 0 12px 24px -10px rgb(var(--c-accent) / 0.7);
          }
 
          /* Available badge */
@@ -466,19 +737,20 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgb(var(--c-surface) / 0.84);
+            border: 1px solid rgb(var(--c-border) / 0.85);
             border-radius: 9999px;
             padding: 0.35rem 1.1rem;
             font-size: 0.78rem;
             letter-spacing: 0.1em;
             font-weight: 500;
-            color: #cbd5e1;
+            color: rgb(var(--c-brown));
+            box-shadow: 0 10px 26px -20px rgb(var(--c-accent) / 0.65);
          }
 
          /* Quick facts icon */
          .fact-icon {
-            background: rgba(233, 30, 140, 0.18);
+            background: rgb(var(--c-accent) / 0.18);
             border-radius: 0.6rem;
             width: 2.4rem;
             height: 2.4rem;
@@ -493,10 +765,10 @@
             width: 6px;
          }
          ::-webkit-scrollbar-track {
-            background: #0a0a14;
+            background: rgb(var(--c-bg));
          }
          ::-webkit-scrollbar-thumb {
-            background: #7c3aed;
+            background: linear-gradient(rgb(var(--c-blue)), rgb(var(--c-caramel)));
             border-radius: 4px;
          }
 
@@ -599,16 +871,18 @@
             justify-content: center;
             border: none;
             border-radius: 9999px;
-            background: linear-gradient(135deg, #e91e8c, #7c3aed);
-            color: #fff;
-            box-shadow: 0 10px 30px rgba(233, 30, 140, 0.4);
+            background: linear-gradient(135deg, rgb(var(--c-accent)), #8ec8db);
+            color: #fffdf8;
+            box-shadow:
+               0 12px 30px -8px rgb(var(--c-accent) / 0.65),
+               inset 0 1px 0 rgb(var(--c-surface) / 0.45);
             transition:
                transform 0.25s ease,
                box-shadow 0.25s ease;
          }
          .chatbot-toggler:hover {
             transform: scale(1.08) translateY(-2px);
-            box-shadow: 0 14px 36px rgba(233, 30, 140, 0.55);
+            box-shadow: 0 14px 36px rgb(var(--c-accent) / 0.55);
          }
 
          .chatbot-window {
@@ -621,10 +895,10 @@
             max-width: calc(100vw - 40px);
             flex-direction: column;
             overflow: hidden;
-            border: 1px solid rgba(233, 30, 140, 0.35);
+            border: 1px solid rgb(var(--c-accent) / 0.35);
             border-radius: 1.25rem;
-            background: rgba(15, 17, 35, 0.96);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            background: rgb(var(--c-surface) / 0.96);
+            box-shadow: 0 20px 50px rgb(var(--c-shadow) / 0.22);
             backdrop-filter: blur(16px);
             opacity: 0;
             pointer-events: none;
@@ -662,32 +936,41 @@
          }
          .chat-msg.bot {
             align-self: flex-start;
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid rgb(var(--c-border) / 0.6);
             border-bottom-left-radius: 0.25rem;
-            background: rgba(255, 255, 255, 0.06);
-            color: #e2e8f0;
+            background: rgb(var(--c-surface) / 0.82);
+            color: rgb(var(--c-ink));
          }
          .chat-msg.user {
             align-self: flex-end;
             border-bottom-right-radius: 0.25rem;
-            background: linear-gradient(135deg, #e91e8c, #a21caf);
-            color: #fff;
+            background: linear-gradient(135deg, rgb(var(--c-brown)), rgb(var(--c-caramel)));
+            color: #fffdf8;
+         }
+         html.dark .chat-msg.user {
+            background: linear-gradient(135deg, #5a3f2f, #7a5640);
+            color: rgb(var(--c-highlight));
          }
 
          .chat-chip {
-            border: 1px solid rgba(233, 30, 140, 0.4);
+            border: 1px solid rgb(var(--c-accent) / 0.35);
             border-radius: 9999px;
-            background: rgba(124, 58, 237, 0.18);
+            background: rgb(var(--c-blue-soft) / 0.72);
             padding: 0.28rem 0.65rem;
-            color: #f8fafc;
+            color: rgb(var(--c-blue-deep));
             font-size: 0.72rem;
+            font-weight: 600;
             transition:
                background 0.2s,
+               border-color 0.2s,
+               color 0.2s,
                transform 0.2s;
          }
          .chat-chip:hover {
             transform: translateY(-1px);
-            background: rgba(233, 30, 140, 0.35);
+            border-color: rgb(var(--c-accent) / 0.55);
+            background: rgb(var(--c-blue) / 0.55);
+            color: rgb(var(--c-ink));
          }
 
          @media (max-width: 480px) {
@@ -700,9 +983,399 @@
                bottom: 88px;
             }
          }
+
+         /* ============================================================
+            WARM LIGHT THEME ENHANCEMENTS
+         ============================================================ */
+         :root {
+            --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+            --shadow-soft: 0 24px 60px -34px rgb(var(--c-shadow) / 0.45);
+         }
+
+         section:not(#home) h2 {
+            background: linear-gradient(
+               115deg,
+               rgb(var(--c-ink)) 0%,
+               rgb(var(--c-brown)) 52%,
+               rgb(var(--c-accent)) 100%
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.025em;
+         }
+
+         #home h1 {
+            background: linear-gradient(
+               115deg,
+               rgb(var(--c-ink)) 8%,
+               rgb(var(--c-brown)) 48%,
+               rgb(var(--c-accent)) 100%
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.03em;
+         }
+
+         .hero-bg::before {
+            z-index: 0;
+         }
+         .hero-bg > * {
+            position: relative;
+            z-index: 1;
+         }
+
+         .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 10000;
+            width: 0;
+            height: 3px;
+            border-radius: 0 9999px 9999px 0;
+            background: linear-gradient(
+               90deg,
+               rgb(var(--c-accent)) 0%,
+               rgb(var(--c-blue)) 55%,
+               rgb(var(--c-caramel)) 100%
+            );
+            box-shadow: 0 0 16px rgb(var(--c-accent) / 0.6);
+            transition: width 0.12s linear;
+            pointer-events: none;
+         }
+
+         nav {
+            transition:
+               background 0.35s ease,
+               box-shadow 0.35s ease,
+               border-color 0.35s ease;
+         }
+
+         nav.nav-scrolled {
+            background: rgb(var(--c-bg) / 0.95) !important;
+            border-bottom-color: rgb(var(--c-border) / 0.95) !important;
+            box-shadow: 0 18px 44px -30px rgb(var(--c-shadow) / 0.55);
+         }
+
+         .avatar-ring img {
+            transition: transform 0.7s var(--ease-out-soft);
+         }
+         .avatar-ring:hover img {
+            transform: scale(1.045);
+         }
+
+         .btn-primary {
+            position: relative;
+            overflow: hidden;
+         }
+         .btn-primary::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+               110deg,
+               transparent 28%,
+               rgb(var(--c-highlight) / 0.6) 48%,
+               transparent 68%
+            );
+            transform: translateX(-130%);
+            transition: transform 0.65s var(--ease-out-soft);
+            pointer-events: none;
+         }
+         .btn-primary:hover::after {
+            transform: translateX(130%);
+         }
+
+         .section-label {
+            position: relative;
+            overflow: hidden;
+         }
+         .section-label::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+               110deg,
+               transparent 30%,
+               rgb(var(--c-highlight) / 0.85) 50%,
+               transparent 70%
+            );
+            transform: translateX(-130%);
+            animation: labelShimmer 5s ease-in-out infinite;
+            pointer-events: none;
+         }
+         @keyframes labelShimmer {
+            0%,
+            55% {
+               transform: translateX(-130%);
+            }
+            80%,
+            100% {
+               transform: translateX(130%);
+            }
+         }
+
+         .chatbot-toggler::before {
+            content: "";
+            position: absolute;
+            inset: -5px;
+            border-radius: inherit;
+            border: 1px solid rgb(var(--c-accent) / 0.45);
+            animation: chatPulse 3.2s ease-out infinite;
+            pointer-events: none;
+         }
+         @keyframes chatPulse {
+            0% {
+               transform: scale(0.92);
+               opacity: 0.8;
+            }
+            70%,
+            100% {
+               transform: scale(1.25);
+               opacity: 0;
+            }
+         }
+
+         .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition:
+               opacity 0.8s ease,
+               transform 0.8s var(--ease-out-soft);
+            transition-delay: var(--reveal-delay, 0s);
+            will-change: opacity, transform;
+         }
+         .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+         }
+
+         @keyframes riseIn {
+            from {
+               opacity: 0;
+               transform: translateY(26px);
+            }
+            to {
+               opacity: 1;
+               transform: translateY(0);
+            }
+         }
+
+         @media (prefers-reduced-motion: no-preference) {
+            #home > * {
+               animation: riseIn 0.95s var(--ease-out-soft) both;
+            }
+            #home > *:nth-child(1) {
+               animation-delay: 0.05s;
+            }
+            #home > *:nth-child(2) {
+               animation-delay: 0.12s;
+            }
+            #home > *:nth-child(3) {
+               animation-delay: 0.19s;
+            }
+            #home > *:nth-child(4) {
+               animation-delay: 0.26s;
+            }
+            #home > *:nth-child(5) {
+               animation-delay: 0.33s;
+            }
+            #home > *:nth-child(6) {
+               animation-delay: 0.4s;
+            }
+            #home > *:nth-child(7) {
+               animation-delay: 0.47s;
+            }
+            #home > *:nth-child(8) {
+               animation-delay: 0.54s;
+            }
+            #home > *:nth-child(9) {
+               animation-delay: 0.61s;
+            }
+         }
+
+         @media (prefers-reduced-motion: reduce) {
+            .avatar-ring,
+            .chatbot-toggler::before,
+            .section-label::after {
+               animation: none !important;
+            }
+            #home > * {
+               animation: none !important;
+               opacity: 1 !important;
+               transform: none !important;
+            }
+            .reveal {
+               opacity: 1;
+               transform: none;
+               transition: none;
+            }
+         }
+
+         /* ============================================================
+            THEME TOGGLE + DARK-MODE POLISH
+         ============================================================ */
+         .theme-toggle {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            flex: 0 0 auto;
+            border-radius: 9999px;
+            border: 1px solid rgb(var(--c-border) / 0.9);
+            background: rgb(var(--c-surface) / 0.55);
+            color: rgb(var(--c-brown));
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            cursor: pointer;
+            transition:
+               background 0.25s ease,
+               border-color 0.25s ease,
+               color 0.25s ease,
+               transform 0.25s ease,
+               box-shadow 0.25s ease;
+         }
+         .theme-toggle:hover {
+            transform: translateY(-2px) rotate(8deg);
+            border-color: rgb(var(--c-accent) / 0.6);
+            color: rgb(var(--c-blue-deep));
+            background: rgb(var(--c-blue-soft) / 0.7);
+            box-shadow: 0 10px 24px -14px rgb(var(--c-accent) / 0.7);
+         }
+         .theme-toggle:focus-visible {
+            outline: 2px solid rgb(var(--c-blue-deep));
+            outline-offset: 3px;
+         }
+         .theme-toggle svg {
+            position: absolute;
+            width: 1.05rem;
+            height: 1.05rem;
+            transition:
+               opacity 0.28s ease,
+               transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+         }
+         .theme-toggle .icon-sun {
+            opacity: 0;
+            transform: rotate(-90deg) scale(0.5);
+         }
+         .theme-toggle .icon-moon {
+            opacity: 1;
+            transform: rotate(0deg) scale(1);
+         }
+         html.dark .theme-toggle .icon-sun {
+            opacity: 1;
+            transform: rotate(0deg) scale(1);
+         }
+         html.dark .theme-toggle .icon-moon {
+            opacity: 0;
+            transform: rotate(90deg) scale(0.5);
+         }
+
+         /* Dark-mode specific tuning */
+         html.dark body {
+            background-image:
+               radial-gradient(
+                  circle at 12% -5%,
+                  rgb(var(--c-blue) / 0.14),
+                  transparent 34rem
+               ),
+               radial-gradient(
+                  circle at 88% 6%,
+                  rgb(var(--c-caramel) / 0.12),
+                  transparent 30rem
+               );
+         }
+
+         html.dark .hero-bg {
+            background:
+               radial-gradient(
+                  ellipse 78% 62% at 50% -8%,
+                  rgb(var(--c-blue) / 0.2) 0%,
+                  rgb(var(--c-blue-soft) / 0.45) 38%,
+                  transparent 72%
+               ),
+               radial-gradient(
+                  ellipse 54% 48% at 86% 14%,
+                  rgb(var(--c-caramel) / 0.14) 0%,
+                  transparent 66%
+               ),
+               linear-gradient(
+                  180deg,
+                  rgb(var(--c-bg)) 0%,
+                  rgb(var(--c-bg)) 58%,
+                  rgb(var(--c-bg-end)) 100%
+               );
+         }
+
+         html.dark .hero-bg::before {
+            background-image: radial-gradient(
+               circle,
+               rgb(var(--c-blue) / 0.22) 1px,
+               transparent 1px
+            );
+         }
+
+         html.dark .fx-ball {
+            mix-blend-mode: screen;
+            opacity: 0.22;
+         }
+
+         html.dark .cursor-orb {
+            mix-blend-mode: screen;
+         }
+
+         html.dark .chatbot-toggler {
+            color: rgb(var(--c-on-accent));
+         }
+
+         html.dark .grad-border:hover {
+            box-shadow:
+               0 2px 0 rgb(var(--c-highlight) / 0.08) inset,
+               0 26px 60px -26px rgb(var(--c-accent) / 0.35);
+         }
+
+         /* Brighten the fixed-colour SVG illustrations in dark mode */
+         html.dark [fill="#4c8fa8"] {
+            fill: rgb(var(--c-accent));
+         }
+         html.dark [stroke="#4c8fa8"] {
+            stroke: rgb(var(--c-accent));
+         }
+         html.dark [fill="#3a748c"] {
+            fill: rgb(var(--c-blue-deep));
+         }
+         html.dark [stroke="#3a748c"] {
+            stroke: rgb(var(--c-blue-deep));
+         }
+         html.dark [fill="#b07d5a"] {
+            fill: rgb(var(--c-caramel));
+         }
+         html.dark [stroke="#b07d5a"] {
+            stroke: rgb(var(--c-caramel));
+         }
+
+         ::view-transition-old(root),
+         ::view-transition-new(root) {
+            animation-duration: 0.32s;
+            animation-timing-function: ease;
+         }
+
+         @media (prefers-reduced-motion: reduce) {
+            .theme-toggle:hover {
+               transform: none;
+            }
+         }
       </style>
    </head>
    <body>
+      <div
+         class="scroll-progress"
+         id="scroll-progress"
+         aria-hidden="true"
+      ></div>
       <div class="cursor-orb" id="cursor-orb" aria-hidden="true"></div>
       <div class="fx-layer" aria-hidden="true">
          <span class="fx-ball pink b1"></span>
@@ -716,60 +1389,100 @@
       <nav
          class="fixed top-0 left-0 right-0 z-50 px-6 py-4"
          style="
-            background: rgba(10, 10, 20, 0.85);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgb(var(--c-bg) / 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgb(var(--c-border) / 0.72);
+            box-shadow: 0 18px 44px -38px rgb(var(--c-shadow) / 0.5);
          "
       >
          <div class="flex items-center justify-between gap-4">
-            <a href="#home" class="nav-logo text-brand-pink font-bold text-lg"
+            <a href="#home" class="nav-logo text-brand-blue-deep font-bold text-lg"
                >&lt;Ishtiak /&gt;</a
             >
 
             <div
-               class="desktop-nav flex items-center gap-1 text-sm text-slate-300"
+               class="desktop-nav flex items-center gap-1 text-sm text-brand-brown"
             >
                <a href="#home" class="nav-active">Home</a>
                <a
                   href="#about"
-                  class="px-4 py-2 rounded-full hover:text-white transition-colors"
+                  class="px-4 py-2 rounded-full hover:text-brand-blue-deep transition-colors"
                   >About Me</a
                >
                <a
                   href="#skills"
-                  class="px-4 py-2 rounded-full hover:text-white transition-colors"
+                  class="px-4 py-2 rounded-full hover:text-brand-blue-deep transition-colors"
                   >Skills &amp; Tools</a
                >
                <a
                   href="#experience"
-                  class="px-4 py-2 rounded-full hover:text-white transition-colors"
+                  class="px-4 py-2 rounded-full hover:text-brand-blue-deep transition-colors"
                   >Experience</a
                >
                <a
                   href="#projects"
-                  class="px-4 py-2 rounded-full hover:text-white transition-colors"
+                  class="px-4 py-2 rounded-full hover:text-brand-blue-deep transition-colors"
                   >Featured Projects</a
                >
                <a
                   href="#education"
-                  class="px-4 py-2 rounded-full hover:text-white transition-colors"
+                  class="px-4 py-2 rounded-full hover:text-brand-blue-deep transition-colors"
                   >Education</a
                >
                <a
                   href="#certifications"
-                  class="px-4 py-2 rounded-full hover:text-white transition-colors"
+                  class="px-4 py-2 rounded-full hover:text-brand-blue-deep transition-colors"
                   >Certificates</a
                >
             </div>
 
             <div class="flex items-center gap-3">
+               <button
+                  type="button"
+                  id="theme-toggle"
+                  class="theme-toggle"
+                  aria-label="Switch to dark theme"
+                  aria-pressed="false"
+                  title="Switch to dark theme"
+               >
+                  <svg
+                     class="icon-sun"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true"
+                  >
+                     <circle cx="12" cy="12" r="4"></circle>
+                     <path
+                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                     ></path>
+                  </svg>
+                  <svg
+                     class="icon-moon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true"
+                  >
+                     <path
+                        d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                     ></path>
+                  </svg>
+               </button>
                <a href="#contact" class="btn-hire hidden md:inline-flex"
                   >Get In Touch</a
                >
                <button
                   type="button"
                   id="mobile-nav-toggle"
-                  class="mobile-nav-toggle items-center justify-center rounded-full border border-white/10 bg-white/5 p-3 text-white transition hover:border-brand-pink/60 hover:bg-white/10 md:hidden"
+                  class="mobile-nav-toggle items-center justify-center rounded-full border border-brand-sand bg-brand-white/70 p-3 text-brand-ink transition hover:border-brand-blue/70 hover:bg-brand-white/90 md:hidden"
                   aria-controls="mobile-nav-panel"
                   aria-expanded="false"
                   aria-label="Open navigation menu"
@@ -786,44 +1499,44 @@
 
          <div
             id="mobile-nav-panel"
-            class="mobile-nav-panel mt-4 flex-col gap-2 rounded-2xl border border-white/10 bg-[#0f1123]/95 p-3 text-sm text-slate-200 shadow-2xl backdrop-blur-md md:hidden"
+            class="mobile-nav-panel mt-4 flex-col gap-2 rounded-2xl border border-brand-sand bg-brand-white/95 p-3 text-sm text-brand-brown shadow-2xl backdrop-blur-md md:hidden"
          >
             <a href="#home" class="nav-active block px-4 py-3 text-center"
                >Home</a
             >
             <a
                href="#about"
-               class="block rounded-full px-4 py-3 text-center hover:text-white transition-colors"
+               class="block rounded-full px-4 py-3 text-center hover:text-brand-blue-deep transition-colors"
                >About Me</a
             >
             <a
                href="#skills"
-               class="block rounded-full px-4 py-3 text-center hover:text-white transition-colors"
+               class="block rounded-full px-4 py-3 text-center hover:text-brand-blue-deep transition-colors"
                >Skills &amp; Tools</a
             >
             <a
                href="#experience"
-               class="block rounded-full px-4 py-3 text-center hover:text-white transition-colors"
+               class="block rounded-full px-4 py-3 text-center hover:text-brand-blue-deep transition-colors"
                >Experience</a
             >
             <a
                href="#projects"
-               class="block rounded-full px-4 py-3 text-center hover:text-white transition-colors"
+               class="block rounded-full px-4 py-3 text-center hover:text-brand-blue-deep transition-colors"
                >Featured Projects</a
             >
             <a
                href="#education"
-               class="block rounded-full px-4 py-3 text-center hover:text-white transition-colors"
+               class="block rounded-full px-4 py-3 text-center hover:text-brand-blue-deep transition-colors"
                >Education</a
             >
             <a
                href="#certifications"
-               class="block rounded-full px-4 py-3 text-center hover:text-white transition-colors"
+               class="block rounded-full px-4 py-3 text-center hover:text-brand-blue-deep transition-colors"
                >Certificates</a
             >
             <a
                href="#contact"
-               class="block rounded-full bg-brand-pink px-4 py-3 text-center font-semibold text-white transition hover:opacity-90"
+               class="block rounded-full bg-brand-blue px-4 py-3 text-center font-semibold text-brand-on-accent transition hover:opacity-90"
                >Get In Touch</a
             >
          </div>
@@ -836,7 +1549,7 @@
       >
          <div class="avail-badge mb-8">
             <span
-               class="w-2 h-2 rounded-full bg-brand-pink animate-pulse"
+               class="w-2 h-2 rounded-full bg-brand-blue animate-pulse"
             ></span>
             <span>⌗</span>
             AVAILABLE FOR WORK
@@ -853,16 +1566,16 @@
             </div>
          </div>
 
-         <p class="text-slate-400 text-lg mb-2">Hello, I'm</p>
+         <p class="text-brand-cocoa text-lg mb-2">Hello, I'm</p>
          <h1
-            class="text-5xl md:text-7xl font-black text-white mb-4 leading-tight"
+            class="text-5xl md:text-7xl font-black text-brand-ink mb-4 leading-tight"
          >
             Ishtiak Ahmed Sabbir
          </h1>
-         <p class="text-brand-pink text-xl md:text-2xl font-semibold mb-6">
+         <p class="text-brand-blue-deep text-xl md:text-2xl font-semibold mb-6">
             Computer Science & Engineering Graduate | Full-Stack & AI Developer
          </p>
-         <p class="text-slate-400 max-w-2xl leading-relaxed mb-10">
+         <p class="text-brand-cocoa max-w-2xl leading-relaxed mb-10">
             Computer Science & Engineering graduate (CGPA 3.95) passionate about
             full-stack web development, interactive 3D experiences, and Bangla
             NLP research. Experienced in building scalable backends with Django,
@@ -967,28 +1680,28 @@
          <!-- Stats -->
          <div class="grid grid-cols-3 gap-4 max-w-xl w-full">
             <div class="stat-card p-5 text-center">
-               <div class="text-4xl font-black text-brand-pink mb-1">1</div>
+               <div class="text-4xl font-black text-brand-blue-deep mb-1">1</div>
                <div
-                  class="text-xs text-slate-400 tracking-widest font-medium uppercase"
+                  class="text-xs text-brand-cocoa tracking-widest font-medium uppercase"
                >
                   Years Experience
                </div>
             </div>
             <div
                class="stat-card p-5 text-center"
-               style="border-color: rgba(233, 30, 140, 0.3)"
+               style="border-color: rgb(var(--c-accent) / 0.3)"
             >
-               <div class="text-4xl font-black text-brand-pink mb-1">9+</div>
+               <div class="text-4xl font-black text-brand-blue-deep mb-1">9+</div>
                <div
-                  class="text-xs text-slate-400 tracking-widest font-medium uppercase"
+                  class="text-xs text-brand-cocoa tracking-widest font-medium uppercase"
                >
                   Projects
                </div>
             </div>
             <div class="stat-card p-5 text-center">
-               <div class="text-4xl font-black text-brand-pink mb-1">20+</div>
+               <div class="text-4xl font-black text-brand-blue-deep mb-1">20+</div>
                <div
-                  class="text-xs text-slate-400 tracking-widest font-medium uppercase"
+                  class="text-xs text-brand-cocoa tracking-widest font-medium uppercase"
                >
                   Skills
                </div>
@@ -1000,8 +1713,8 @@
       <section id="about" class="py-24 px-6 max-w-6xl mx-auto">
          <div class="text-center mb-14">
             <div class="section-label">ABOUT</div>
-            <h2 class="text-5xl font-black text-white mb-4">About Me</h2>
-            <p class="text-slate-400">
+            <h2 class="text-5xl font-black text-brand-ink mb-4">About Me</h2>
+            <p class="text-brand-cocoa">
                Passionate about building interactive web experiences, scalable
                backends, and Software solutions.
             </p>
@@ -1011,10 +1724,10 @@
             <!-- My Story -->
             <div
                class="grad-border rounded-2xl p-8"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
-               <h3 class="text-brand-pink font-bold text-xl mb-4">My Story</h3>
-               <p class="text-slate-300 leading-relaxed">
+               <h3 class="text-brand-blue-deep font-bold text-xl mb-4">My Story</h3>
+               <p class="text-brand-brown leading-relaxed">
                   I am a Computer Science & Engineering graduate from the
                   University of Asia Pacific (CGPA 3.95). With hands-on
                   experience in Django backend development, interactive 3D web
@@ -1027,10 +1740,10 @@
             <!-- Quick Facts -->
             <div
                class="grad-border rounded-2xl p-8"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
                <h3
-                  class="text-brand-pink font-bold text-sm tracking-widest uppercase mb-6"
+                  class="text-brand-blue-deep font-bold text-sm tracking-widest uppercase mb-6"
                >
                   Quick Facts
                </h3>
@@ -1041,7 +1754,7 @@
                            width="16"
                            height="16"
                            fill="none"
-                           stroke="#e91e8c"
+                           stroke="#4c8fa8"
                            stroke-width="2"
                            viewBox="0 0 24 24"
                         >
@@ -1051,11 +1764,11 @@
                      </div>
                      <div>
                         <div
-                           class="text-xs text-slate-500 uppercase tracking-wider"
+                           class="text-xs text-brand-cocoa uppercase tracking-wider"
                         >
                            Name
                         </div>
-                        <div class="text-white font-medium">
+                        <div class="text-brand-ink font-medium">
                            Ishtiak Ahmed Sabbir
                         </div>
                      </div>
@@ -1066,7 +1779,7 @@
                            width="16"
                            height="16"
                            fill="none"
-                           stroke="#e91e8c"
+                           stroke="#4c8fa8"
                            stroke-width="2"
                            viewBox="0 0 24 24"
                         >
@@ -1076,11 +1789,11 @@
                      </div>
                      <div>
                         <div
-                           class="text-xs text-slate-500 uppercase tracking-wider"
+                           class="text-xs text-brand-cocoa uppercase tracking-wider"
                         >
                            Email
                         </div>
-                        <div class="text-white font-medium">
+                        <div class="text-brand-ink font-medium">
                            sabbirac75@gmail.com
                         </div>
                      </div>
@@ -1091,7 +1804,7 @@
                            width="16"
                            height="16"
                            fill="none"
-                           stroke="#e91e8c"
+                           stroke="#4c8fa8"
                            stroke-width="2"
                            viewBox="0 0 24 24"
                         >
@@ -1102,11 +1815,11 @@
                      </div>
                      <div>
                         <div
-                           class="text-xs text-slate-500 uppercase tracking-wider"
+                           class="text-xs text-brand-cocoa uppercase tracking-wider"
                         >
                            Phone
                         </div>
-                        <div class="text-white font-medium">+8801518962868</div>
+                        <div class="text-brand-ink font-medium">+8801518962868</div>
                      </div>
                   </div>
                   <div class="flex items-center gap-4">
@@ -1115,7 +1828,7 @@
                            width="16"
                            height="16"
                            fill="none"
-                           stroke="#e91e8c"
+                           stroke="#4c8fa8"
                            stroke-width="2"
                            viewBox="0 0 24 24"
                         >
@@ -1127,11 +1840,11 @@
                      </div>
                      <div>
                         <div
-                           class="text-xs text-slate-500 uppercase tracking-wider"
+                           class="text-xs text-brand-cocoa uppercase tracking-wider"
                         >
                            Location
                         </div>
-                        <div class="text-white font-medium">
+                        <div class="text-brand-ink font-medium">
                            Dhanmondi, Dhaka, Bangladesh
                         </div>
                      </div>
@@ -1145,10 +1858,10 @@
       <section id="skills" class="py-24 px-6 max-w-6xl mx-auto">
          <div class="text-center mb-14">
             <div class="section-label">EXPERTISE</div>
-            <h2 class="text-5xl font-black text-white mb-4">
+            <h2 class="text-5xl font-black text-brand-ink mb-4">
                Skills &amp; Tools
             </h2>
-            <p class="text-slate-400">
+            <p class="text-brand-cocoa">
                Technologies and methodologies I use to ship reliable software.
             </p>
          </div>
@@ -1157,7 +1870,7 @@
             <!-- Programming Languages -->
             <div
                class="grad-border rounded-2xl p-6"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
                <div class="flex items-center gap-3 mb-3">
                   <div class="fact-icon">
@@ -1165,7 +1878,7 @@
                         width="16"
                         height="16"
                         fill="none"
-                        stroke="#e91e8c"
+                        stroke="#4c8fa8"
                         stroke-width="2"
                         viewBox="0 0 24 24"
                      >
@@ -1173,9 +1886,9 @@
                         <polyline points="8 6 2 12 8 18" />
                      </svg>
                   </div>
-                  <h3 class="font-bold text-white">Programming Languages</h3>
+                  <h3 class="font-bold text-brand-ink">Programming Languages</h3>
                </div>
-               <p class="text-slate-500 text-sm mb-4">
+               <p class="text-brand-cocoa text-sm mb-4">
                   Languages used for software development, scripting, and web
                   apps.
                </p>
@@ -1190,7 +1903,7 @@
             <!-- Web Development & 3D Graphics -->
             <div
                class="grad-border rounded-2xl p-6"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
                <div class="flex items-center gap-3 mb-3">
                   <div class="fact-icon">
@@ -1198,7 +1911,7 @@
                         width="16"
                         height="16"
                         fill="none"
-                        stroke="#e91e8c"
+                        stroke="#4c8fa8"
                         stroke-width="2"
                         viewBox="0 0 24 24"
                      >
@@ -1208,9 +1921,9 @@
                         />
                      </svg>
                   </div>
-                  <h3 class="font-bold text-white">Web &amp; 3D Development</h3>
+                  <h3 class="font-bold text-brand-ink">Web &amp; 3D Development</h3>
                </div>
-               <p class="text-slate-500 text-sm mb-4">
+               <p class="text-brand-cocoa text-sm mb-4">
                   Frameworks and libraries for modern, interactive web
                   experiences.
                </p>
@@ -1227,7 +1940,7 @@
             <!-- AI, NLP & Data Science -->
             <div
                class="grad-border rounded-2xl p-6"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
                <div class="flex items-center gap-3 mb-3">
                   <div class="fact-icon">
@@ -1235,7 +1948,7 @@
                         width="16"
                         height="16"
                         fill="none"
-                        stroke="#e91e8c"
+                        stroke="#4c8fa8"
                         stroke-width="2"
                         viewBox="0 0 24 24"
                      >
@@ -1244,11 +1957,11 @@
                         <line x1="6" y1="20" x2="6" y2="14" />
                      </svg>
                   </div>
-                  <h3 class="font-bold text-white">
+                  <h3 class="font-bold text-brand-ink">
                      AI, NLP &amp; Data Science
                   </h3>
                </div>
-               <p class="text-slate-500 text-sm mb-4">
+               <p class="text-brand-cocoa text-sm mb-4">
                   Tools for machine learning, transformer models, and text
                   analysis.
                </p>
@@ -1264,7 +1977,7 @@
             <!-- Database Management -->
             <div
                class="grad-border rounded-2xl p-6"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
                <div class="flex items-center gap-3 mb-3">
                   <div class="fact-icon">
@@ -1272,7 +1985,7 @@
                         width="16"
                         height="16"
                         fill="none"
-                        stroke="#e91e8c"
+                        stroke="#4c8fa8"
                         stroke-width="2"
                         viewBox="0 0 24 24"
                      >
@@ -1281,9 +1994,9 @@
                         <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
                      </svg>
                   </div>
-                  <h3 class="font-bold text-white">Database Management</h3>
+                  <h3 class="font-bold text-brand-ink">Database Management</h3>
                </div>
-               <p class="text-slate-500 text-sm mb-4">
+               <p class="text-brand-cocoa text-sm mb-4">
                   Skills for structuring, managing, and querying relational
                   databases.
                </p>
@@ -1295,7 +2008,7 @@
             <!-- Version Control & Systems -->
             <div
                class="grad-border rounded-2xl p-6"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
                <div class="flex items-center gap-3 mb-3">
                   <div class="fact-icon">
@@ -1304,16 +2017,16 @@
                         height="16"
                         fill="currentColor"
                         viewBox="0 0 24 24"
-                        style="color: #e91e8c"
+                        style="color: rgb(var(--c-accent))"
                      >
                         <path
                            d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a1 1 0 0 0-1.28.04L.19 7.866a1 1 0 0 0-.07 1.405L4.09 13.8l-4.01 4.527a1 1 0 0 0 .07 1.405l1.42 1.375a1 1 0 0 0 1.27.043l4.13-3.13 9.46 8.63a1.492 1.492 0 0 0 1.71.29l4.93-2.38a1.5 1.5 0 0 0 .85-1.36l0-16.71a1.5 1.5 0 0 0-.85-1.36z"
                         />
                      </svg>
                   </div>
-                  <h3 class="font-bold text-white">Tools &amp; Networking</h3>
+                  <h3 class="font-bold text-brand-ink">Tools &amp; Networking</h3>
                </div>
-               <p class="text-slate-500 text-sm mb-4">
+               <p class="text-brand-cocoa text-sm mb-4">
                   Version control, graphics rendering, and network simulation
                   tools.
                </p>
@@ -1328,7 +2041,7 @@
             <!-- Project Management -->
             <div
                class="grad-border rounded-2xl p-6"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
                <div class="flex items-center gap-3 mb-3">
                   <div class="fact-icon">
@@ -1336,7 +2049,7 @@
                         width="16"
                         height="16"
                         fill="none"
-                        stroke="#e91e8c"
+                        stroke="#4c8fa8"
                         stroke-width="2"
                         viewBox="0 0 24 24"
                      >
@@ -1344,9 +2057,9 @@
                         <path d="M8 21h8M12 17v4" />
                      </svg>
                   </div>
-                  <h3 class="font-bold text-white">Project Management</h3>
+                  <h3 class="font-bold text-brand-ink">Project Management</h3>
                </div>
-               <p class="text-slate-500 text-sm mb-4">
+               <p class="text-brand-cocoa text-sm mb-4">
                   Skills for coordinating teams, research workflows, and
                   delivery.
                </p>
@@ -1363,8 +2076,8 @@
       <section id="experience" class="py-24 px-6 max-w-5xl mx-auto">
          <div class="text-center mb-16">
             <div class="section-label">EXPERIENCE</div>
-            <h2 class="text-5xl font-black text-white mb-4">Experience</h2>
-            <p class="text-slate-400">
+            <h2 class="text-5xl font-black text-brand-ink mb-4">Experience</h2>
+            <p class="text-brand-cocoa">
                A timeline of professional roles and contributions.
             </p>
          </div>
@@ -1379,7 +2092,7 @@
             <div class="md:grid md:grid-cols-2 md:gap-10 mb-12 items-center">
                <div
                   class="grad-border rounded-2xl p-6 md:text-right"
-                  style="background: rgba(255, 255, 255, 0.03)"
+                  style="background: rgb(var(--c-surface) / 0.55)"
                >
                   <div class="flex items-center gap-3 mb-4 md:justify-end">
                      <div class="fact-icon">
@@ -1387,7 +2100,7 @@
                            width="16"
                            height="16"
                            fill="none"
-                           stroke="#e91e8c"
+                           stroke="#4c8fa8"
                            stroke-width="2"
                            viewBox="0 0 24 24"
                         >
@@ -1395,15 +2108,15 @@
                            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
                         </svg>
                      </div>
-                     <h3 class="font-bold text-white text-lg">
+                     <h3 class="font-bold text-brand-ink text-lg">
                         IT Support &amp; Student Counselling
                      </h3>
                   </div>
-                  <p class="text-brand-pink text-sm font-semibold mb-1">
+                  <p class="text-brand-blue-deep text-sm font-semibold mb-1">
                      Nexora Geo Prime · Oct 2026 – Present
                   </p>
                   <ul
-                     class="text-slate-300 text-sm space-y-1 mt-3 md:text-right list-none"
+                     class="text-brand-brown text-sm space-y-1 mt-3 md:text-right list-none"
                   >
                      <li>
                         Provide web support to clients and users, diagnosing and
@@ -1425,7 +2138,7 @@
                </div>
                <div class="hidden md:flex justify-start items-center">
                   <div
-                     class="w-4 h-4 rounded-full bg-brand-pink -ml-2 flex-shrink-0 border-2 border-brand-dark"
+                     class="w-4 h-4 rounded-full bg-brand-blue -ml-2 flex-shrink-0 border-2 border-brand-cream"
                   ></div>
                </div>
             </div>
@@ -1434,12 +2147,12 @@
             <div class="md:grid md:grid-cols-2 md:gap-10 mb-12 items-center">
                <div class="hidden md:flex justify-end items-center">
                   <div
-                     class="w-4 h-4 rounded-full bg-brand-pink -mr-2 flex-shrink-0 border-2 border-brand-dark"
+                     class="w-4 h-4 rounded-full bg-brand-blue -mr-2 flex-shrink-0 border-2 border-brand-cream"
                   ></div>
                </div>
                <div
                   class="grad-border rounded-2xl p-6"
-                  style="background: rgba(255, 255, 255, 0.03)"
+                  style="background: rgb(var(--c-surface) / 0.55)"
                >
                   <div class="flex items-center gap-3 mb-4">
                      <div class="fact-icon">
@@ -1447,7 +2160,7 @@
                            width="16"
                            height="16"
                            fill="none"
-                           stroke="#e91e8c"
+                           stroke="#4c8fa8"
                            stroke-width="2"
                            viewBox="0 0 24 24"
                         >
@@ -1455,14 +2168,14 @@
                            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
                         </svg>
                      </div>
-                     <h3 class="font-bold text-white text-lg">
+                     <h3 class="font-bold text-brand-ink text-lg">
                         Backend Developer (Intern)
                      </h3>
                   </div>
-                  <p class="text-brand-pink text-sm font-semibold mb-1">
+                  <p class="text-brand-blue-deep text-sm font-semibold mb-1">
                      Eutropia-IT · Feb 2026 – May 2026
                   </p>
-                  <ul class="text-slate-300 text-sm space-y-1 mt-3 list-none">
+                  <ul class="text-brand-brown text-sm space-y-1 mt-3 list-none">
                      <li>
                         Designed and implemented backend features using Python
                         and Django (MVC/MVT)
@@ -1487,7 +2200,7 @@
             <div class="md:grid md:grid-cols-2 md:gap-10 mb-12 items-center">
                <div
                   class="grad-border rounded-2xl p-6 md:text-right"
-                  style="background: rgba(255, 255, 255, 0.03)"
+                  style="background: rgb(var(--c-surface) / 0.55)"
                >
                   <div class="flex items-center gap-3 mb-4 md:justify-end">
                      <div class="fact-icon">
@@ -1495,7 +2208,7 @@
                            width="16"
                            height="16"
                            fill="none"
-                           stroke="#e91e8c"
+                           stroke="#4c8fa8"
                            stroke-width="2"
                            viewBox="0 0 24 24"
                         >
@@ -1503,13 +2216,13 @@
                            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
                         </svg>
                      </div>
-                     <h3 class="font-bold text-white text-lg">Teacher</h3>
+                     <h3 class="font-bold text-brand-ink text-lg">Teacher</h3>
                   </div>
-                  <p class="text-brand-pink text-sm font-semibold mb-3">
+                  <p class="text-brand-blue-deep text-sm font-semibold mb-3">
                      SAFE School &amp; College · Feb 2021 – Mar 2022
                   </p>
                   <ul
-                     class="text-slate-300 text-sm space-y-1 md:text-right list-none"
+                     class="text-brand-brown text-sm space-y-1 md:text-right list-none"
                   >
                      <li>
                         Prepared lesson plans and assessed student progress
@@ -1531,7 +2244,7 @@
                </div>
                <div class="hidden md:flex justify-start items-center">
                   <div
-                     class="w-4 h-4 rounded-full bg-brand-pink -ml-2 flex-shrink-0 border-2 border-brand-dark"
+                     class="w-4 h-4 rounded-full bg-brand-blue -ml-2 flex-shrink-0 border-2 border-brand-cream"
                   ></div>
                </div>
             </div>
@@ -1542,10 +2255,10 @@
       <section id="projects" class="py-24 px-6 max-w-6xl mx-auto">
          <div class="text-center mb-14">
             <div class="section-label">PROJECTS</div>
-            <h2 class="text-5xl font-black text-white mb-4">
+            <h2 class="text-5xl font-black text-brand-ink mb-4">
                Featured Projects
             </h2>
-            <p class="text-slate-400">
+            <p class="text-brand-cocoa">
                Selected work showcasing my software engineering, 3D web
                development, and AI research.
             </p>
@@ -1555,11 +2268,11 @@
             <!-- Current Project — Our Burning Planet -->
             <div
                class="grad-border rounded-2xl overflow-hidden"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
                <div
                   class="h-48 flex items-center justify-center"
-                  style="background: linear-gradient(135deg, #0f1123, #1e1b4b)"
+                  style="background: linear-gradient(135deg, rgb(var(--c-surface)), rgb(var(--c-blue-soft)))"
                >
                   <svg
                      viewBox="0 0 240 192"
@@ -1572,8 +2285,8 @@
                         cx="120"
                         cy="96"
                         r="56"
-                        fill="rgba(233,30,140,0.14)"
-                        stroke="rgba(233,30,140,0.35)"
+                        fill="rgba(76,143,168,0.14)"
+                        stroke="rgba(76,143,168,0.35)"
                         stroke-width="2"
                         stroke-dasharray="6 6"
                      />
@@ -1582,14 +2295,14 @@
                         cx="120"
                         cy="96"
                         r="38"
-                        fill="rgba(124,58,237,0.35)"
-                        stroke="#f8fafc"
+                        fill="rgba(176,125,90,0.35)"
+                        stroke="#3a748c"
                         stroke-width="2"
                      />
                      <!-- Heat / Terrain Waves -->
                      <path
                         d="M92 88c10-8 22 6 34-2s16-8 22-2"
-                        stroke="#e91e8c"
+                        stroke="#4c8fa8"
                         stroke-width="5"
                         stroke-linecap="round"
                      />
@@ -1606,16 +2319,16 @@
                         rx="78"
                         ry="22"
                         transform="rotate(-18 120 96)"
-                        stroke="#f8fafc"
+                        stroke="#3a748c"
                         stroke-width="2.5"
                         opacity="0.85"
                      />
-                     <circle cx="188" cy="74" r="6" fill="#e91e8c" />
+                     <circle cx="188" cy="74" r="6" fill="#4c8fa8" />
                   </svg>
                </div>
                <div class="p-6">
                   <div class="flex items-start justify-between mb-3">
-                     <h3 class="font-bold text-white text-lg">
+                     <h3 class="font-bold text-brand-ink text-lg">
                         Our Burning Planet (3D Interactive)
                      </h3>
                      <a
@@ -1625,7 +2338,7 @@
                         >↗</a
                      >
                   </div>
-                  <ul class="text-slate-300 text-sm space-y-1 mb-4">
+                  <ul class="text-brand-brown text-sm space-y-1 mb-4">
                      <li>
                         • Built an interactive 3D environmental storytelling web
                         experience with custom WebGL scenes
@@ -1652,11 +2365,11 @@
             <!-- Final Year Thesis Project — Multi-Issue Detection from Bangla Customer Complaints -->
             <div
                class="grad-border rounded-2xl overflow-hidden"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
                <div
                   class="h-48 flex items-center justify-center"
-                  style="background: linear-gradient(135deg, #0f1123, #1e1b4b)"
+                  style="background: linear-gradient(135deg, rgb(var(--c-surface)), rgb(var(--c-blue-soft)))"
                >
                   <svg
                      viewBox="0 0 240 192"
@@ -1671,14 +2384,14 @@
                         width="86"
                         height="104"
                         rx="14"
-                        fill="rgba(124,58,237,0.22)"
+                        fill="rgba(176,125,90,0.22)"
                         stroke="rgba(255,255,255,0.2)"
                         stroke-width="2"
                      />
                      <!-- Text Lines inside Document -->
                      <path
                         d="M54 68h54M54 88h42M54 108h50M54 128h32"
-                        stroke="#f8fafc"
+                        stroke="#3a748c"
                         stroke-width="5"
                         stroke-linecap="round"
                         opacity="0.85"
@@ -1686,7 +2399,7 @@
                      <!-- NLP Multi-Label Branching Paths -->
                      <path
                         d="M124 72C146 72 148 56 168 56"
-                        stroke="#e91e8c"
+                        stroke="#4c8fa8"
                         stroke-width="3.5"
                         stroke-linecap="round"
                      />
@@ -1698,7 +2411,7 @@
                      />
                      <path
                         d="M124 120C146 120 148 136 168 136"
-                        stroke="#7c3aed"
+                        stroke="#b07d5a"
                         stroke-width="3.5"
                         stroke-linecap="round"
                      />
@@ -1709,7 +2422,7 @@
                         width="36"
                         height="20"
                         rx="10"
-                        fill="#e91e8c"
+                        fill="#4c8fa8"
                      />
                      <rect
                         x="168"
@@ -1725,13 +2438,13 @@
                         width="36"
                         height="20"
                         rx="10"
-                        fill="#7c3aed"
+                        fill="#b07d5a"
                      />
                   </svg>
                </div>
                <div class="p-6">
                   <div class="flex items-start justify-between mb-3">
-                     <h3 class="font-bold text-white text-lg">
+                     <h3 class="font-bold text-brand-ink text-lg">
                         Multi-Issue Detection from Bangla Customer Complaints
                         (Final Year Thesis)
                      </h3>
@@ -1742,7 +2455,7 @@
                         >↗</a
                      >
                   </div>
-                  <ul class="text-slate-300 text-sm space-y-1 mb-4">
+                  <ul class="text-brand-brown text-sm space-y-1 mb-4">
                      <li>
                         • Built a multilabel Bangla complaint classifier on a
                         4,082-sample, 8-category dataset (a novel contribution)
@@ -1765,11 +2478,11 @@
             <!-- Project 1 -->
             <div
                class="grad-border rounded-2xl overflow-hidden"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
                <div
                   class="h-48 flex items-center justify-center"
-                  style="background: linear-gradient(135deg, #0f1123, #1e1b4b)"
+                  style="background: linear-gradient(135deg, rgb(var(--c-surface)), rgb(var(--c-blue-soft)))"
                >
                   <svg
                      viewBox="0 0 240 192"
@@ -1781,31 +2494,31 @@
                         cx="74"
                         cy="66"
                         r="34"
-                        fill="rgba(233,30,140,0.18)"
+                        fill="rgba(76,143,168,0.18)"
                      />
                      <circle
                         cx="126"
                         cy="92"
                         r="18"
-                        fill="rgba(124,58,237,0.22)"
+                        fill="rgba(176,125,90,0.22)"
                      />
                      <path
                         d="M54 126c18-18 30-26 42-26s24 8 42 26"
-                        stroke="#f8fafc"
+                        stroke="#3a748c"
                         stroke-width="8"
                         stroke-linecap="round"
                      />
-                     <circle cx="74" cy="62" r="9" fill="#f8fafc" />
+                     <circle cx="74" cy="62" r="9" fill="#b07d5a" />
                      <path
                         d="M154 46h34v34"
-                        stroke="#e91e8c"
+                        stroke="#4c8fa8"
                         stroke-width="6"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                      />
                      <path
                         d="M188 46l-36 36"
-                        stroke="#e91e8c"
+                        stroke="#4c8fa8"
                         stroke-width="6"
                         stroke-linecap="round"
                      />
@@ -1813,12 +2526,12 @@
                </div>
                <div class="p-6">
                   <div class="flex items-start justify-between mb-3">
-                     <h3 class="font-bold text-white text-lg">
+                     <h3 class="font-bold text-brand-ink text-lg">
                         Child care management system
                      </h3>
                      <div class="arrow-btn flex-shrink-0 ml-3">↗</div>
                   </div>
-                  <ul class="text-slate-300 text-sm space-y-1 mb-4">
+                  <ul class="text-brand-brown text-sm space-y-1 mb-4">
                      <li>
                         • Developed a comprehensive system for managing child
                         care services
@@ -1843,11 +2556,11 @@
             <!-- Project 2 -->
             <div
                class="grad-border rounded-2xl overflow-hidden"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
                <div
                   class="h-48 flex items-center justify-center"
-                  style="background: linear-gradient(135deg, #0f1123, #1e1b4b)"
+                  style="background: linear-gradient(135deg, rgb(var(--c-surface)), rgb(var(--c-blue-soft)))"
                >
                   <svg
                      viewBox="0 0 240 192"
@@ -1861,35 +2574,35 @@
                         width="168"
                         height="80"
                         rx="18"
-                        fill="rgba(124,58,237,0.18)"
+                        fill="rgba(176,125,90,0.18)"
                         stroke="rgba(255,255,255,0.16)"
                      />
                      <path
                         d="M56 120h128"
-                        stroke="#e91e8c"
+                        stroke="#4c8fa8"
                         stroke-width="8"
                         stroke-linecap="round"
                      />
                      <path
                         d="M74 82h92"
-                        stroke="#f8fafc"
+                        stroke="#3a748c"
                         stroke-width="7"
                         stroke-linecap="round"
                         opacity="0.9"
                      />
-                     <circle cx="82" cy="82" r="10" fill="#e91e8c" />
-                     <circle cx="120" cy="82" r="10" fill="#7c3aed" />
-                     <circle cx="158" cy="82" r="10" fill="#e91e8c" />
+                     <circle cx="82" cy="82" r="10" fill="#4c8fa8" />
+                     <circle cx="120" cy="82" r="10" fill="#b07d5a" />
+                     <circle cx="158" cy="82" r="10" fill="#4c8fa8" />
                      <path
                         d="M52 42h36v36"
-                        stroke="#f8fafc"
+                        stroke="#3a748c"
                         stroke-width="6"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                      />
                      <path
                         d="M188 42l-36 36"
-                        stroke="#f8fafc"
+                        stroke="#3a748c"
                         stroke-width="6"
                         stroke-linecap="round"
                      />
@@ -1897,12 +2610,12 @@
                </div>
                <div class="p-6">
                   <div class="flex items-start justify-between mb-3">
-                     <h3 class="font-bold text-white text-lg">
+                     <h3 class="font-bold text-brand-ink text-lg">
                         Campus network design
                      </h3>
                      <div class="arrow-btn flex-shrink-0 ml-3">↗</div>
                   </div>
-                  <ul class="text-slate-300 text-sm space-y-1 mb-4">
+                  <ul class="text-brand-brown text-sm space-y-1 mb-4">
                      <li>
                         • Designed a robust campus network to enhance
                         connectivity
@@ -1919,11 +2632,11 @@
             <!-- Project 3 — Pac-Man (from your known projects) -->
             <div
                class="grad-border rounded-2xl overflow-hidden"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
                <div
                   class="h-48 flex items-center justify-center"
-                  style="background: linear-gradient(135deg, #0f1123, #1e1b4b)"
+                  style="background: linear-gradient(135deg, rgb(var(--c-surface)), rgb(var(--c-blue-soft)))"
                >
                   <svg
                      viewBox="0 0 240 192"
@@ -1932,10 +2645,10 @@
                      xmlns="http://www.w3.org/2000/svg"
                   >
                      <circle cx="104" cy="96" r="42" fill="#f4d03f" />
-                     <circle cx="120" cy="78" r="8" fill="#0f1123" />
+                     <circle cx="120" cy="78" r="8" fill="#b07d5a" />
                      <path
                         d="M104 96h118"
-                        stroke="#e91e8c"
+                        stroke="#4c8fa8"
                         stroke-width="8"
                         stroke-dasharray="10 10"
                         stroke-linecap="round"
@@ -1944,17 +2657,17 @@
                         cx="168"
                         cy="48"
                         r="16"
-                        fill="rgba(124,58,237,0.28)"
+                        fill="rgba(176,125,90,0.28)"
                      />
                      <circle
                         cx="192"
                         cy="132"
                         r="12"
-                        fill="rgba(233,30,140,0.26)"
+                        fill="rgba(76,143,168,0.26)"
                      />
                      <path
                         d="M72 132l-22 18"
-                        stroke="#f8fafc"
+                        stroke="#3a748c"
                         stroke-width="6"
                         stroke-linecap="round"
                      />
@@ -1962,12 +2675,12 @@
                </div>
                <div class="p-6">
                   <div class="flex items-start justify-between mb-3">
-                     <h3 class="font-bold text-white text-lg">
+                     <h3 class="font-bold text-brand-ink text-lg">
                         Pac-Man Game (OpenGL)
                      </h3>
                      <div class="arrow-btn flex-shrink-0 ml-3">↗</div>
                   </div>
-                  <ul class="text-slate-300 text-sm space-y-1 mb-4">
+                  <ul class="text-brand-brown text-sm space-y-1 mb-4">
                      <li>• Developed a Pac-Man game in C++ with OpenGL/GLUT</li>
                      <li>
                         • Implemented game logic, collision detection, and
@@ -1986,11 +2699,11 @@
             <!-- Project 4 — Mini Compiler -->
             <div
                class="grad-border rounded-2xl overflow-hidden"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
                <div
                   class="h-48 flex items-center justify-center"
-                  style="background: linear-gradient(135deg, #0f1123, #1e1b4b)"
+                  style="background: linear-gradient(135deg, rgb(var(--c-surface)), rgb(var(--c-blue-soft)))"
                >
                   <svg
                      viewBox="0 0 240 192"
@@ -2004,37 +2717,37 @@
                         width="140"
                         height="108"
                         rx="16"
-                        fill="rgba(233,30,140,0.12)"
+                        fill="rgba(76,143,168,0.12)"
                         stroke="rgba(255,255,255,0.15)"
                      />
                      <path
                         d="M78 72h84"
-                        stroke="#f8fafc"
+                        stroke="#3a748c"
                         stroke-width="8"
                         stroke-linecap="round"
                      />
                      <path
                         d="M78 96h58"
-                        stroke="#7c3aed"
+                        stroke="#b07d5a"
                         stroke-width="8"
                         stroke-linecap="round"
                      />
                      <path
                         d="M78 120h70"
-                        stroke="#e91e8c"
+                        stroke="#4c8fa8"
                         stroke-width="8"
                         stroke-linecap="round"
                      />
                      <path
                         d="M158 72l18 18-18 18"
-                        stroke="#f8fafc"
+                        stroke="#3a748c"
                         stroke-width="6"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                      />
                      <path
                         d="M56 150l24-24"
-                        stroke="#7c3aed"
+                        stroke="#b07d5a"
                         stroke-width="6"
                         stroke-linecap="round"
                      />
@@ -2042,10 +2755,10 @@
                </div>
                <div class="p-6">
                   <div class="flex items-start justify-between mb-3">
-                     <h3 class="font-bold text-white text-lg">Mini Compiler</h3>
+                     <h3 class="font-bold text-brand-ink text-lg">Mini Compiler</h3>
                      <div class="arrow-btn flex-shrink-0 ml-3">↗</div>
                   </div>
-                  <ul class="text-slate-300 text-sm space-y-1 mb-4">
+                  <ul class="text-brand-brown text-sm space-y-1 mb-4">
                      <li>• Built a mini compiler using Lex and YACC</li>
                      <li>
                         • Implemented lexical analysis, parsing, and code
@@ -2064,11 +2777,11 @@
             <!-- Project 5 — IoT-based Smart Irrigation System -->
             <div
                class="grad-border rounded-2xl overflow-hidden"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
                <div
                   class="h-48 flex items-center justify-center"
-                  style="background: linear-gradient(135deg, #0f1123, #1e1b4b)"
+                  style="background: linear-gradient(135deg, rgb(var(--c-surface)), rgb(var(--c-blue-soft)))"
                >
                   <svg
                      viewBox="0 0 240 192"
@@ -2078,23 +2791,23 @@
                   >
                      <path
                         d="M120 34c24 28 36 51 36 74 0 24-16 44-36 44s-36-20-36-44c0-23 12-46 36-74z"
-                        fill="#e91e8c"
+                        fill="#4c8fa8"
                         opacity="0.22"
                      />
                      <path
                         d="M120 72c18 18 27 34 27 49 0 15-12 26-27 26s-27-11-27-26c0-15 9-31 27-49z"
-                        fill="#f8fafc"
+                        fill="#b07d5a"
                         opacity="0.9"
                      />
                      <path
                         d="M80 146h80"
-                        stroke="#7c3aed"
+                        stroke="#b07d5a"
                         stroke-width="8"
                         stroke-linecap="round"
                      />
                      <path
                         d="M92 130c18 10 38 10 56 0"
-                        stroke="#e91e8c"
+                        stroke="#4c8fa8"
                         stroke-width="6"
                         stroke-linecap="round"
                      />
@@ -2102,19 +2815,19 @@
                         cx="70"
                         cy="56"
                         r="10"
-                        fill="#7c3aed"
+                        fill="#b07d5a"
                         opacity="0.35"
                      />
                   </svg>
                </div>
                <div class="p-6">
                   <div class="flex items-start justify-between mb-3">
-                     <h3 class="font-bold text-white text-lg">
+                     <h3 class="font-bold text-brand-ink text-lg">
                         IoT-based Smart Irrigation System
                      </h3>
                      <div class="arrow-btn flex-shrink-0 ml-3">↗</div>
                   </div>
-                  <ul class="text-slate-300 text-sm space-y-1 mb-4">
+                  <ul class="text-brand-brown text-sm space-y-1 mb-4">
                      <li>
                         • Created an IoT solution for efficient irrigation
                         management
@@ -2135,11 +2848,11 @@
             <!-- Project 6 — Blog Post, Weather API integration -->
             <div
                class="grad-border rounded-2xl overflow-hidden"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
                <div
                   class="h-48 flex items-center justify-center"
-                  style="background: linear-gradient(135deg, #0f1123, #1e1b4b)"
+                  style="background: linear-gradient(135deg, rgb(var(--c-surface)), rgb(var(--c-blue-soft)))"
                >
                   <svg
                      viewBox="0 0 240 192"
@@ -2153,42 +2866,42 @@
                         width="104"
                         height="78"
                         rx="18"
-                        fill="rgba(124,58,237,0.18)"
+                        fill="rgba(176,125,90,0.18)"
                         stroke="rgba(255,255,255,0.15)"
                      />
-                     <path d="M112 126h16v16h-16z" fill="#f8fafc" />
-                     <circle cx="96" cy="78" r="8" fill="#f8fafc" />
-                     <circle cx="144" cy="78" r="8" fill="#f8fafc" />
+                     <path d="M112 126h16v16h-16z" fill="#b07d5a" />
+                     <circle cx="96" cy="78" r="8" fill="#b07d5a" />
+                     <circle cx="144" cy="78" r="8" fill="#b07d5a" />
                      <path
                         d="M92 102c10 8 46 8 56 0"
-                        stroke="#e91e8c"
+                        stroke="#4c8fa8"
                         stroke-width="6"
                         stroke-linecap="round"
                      />
                      <path
                         d="M168 62l22-22"
-                        stroke="#7c3aed"
+                        stroke="#b07d5a"
                         stroke-width="6"
                         stroke-linecap="round"
                      />
-                     <circle cx="182" cy="44" r="8" fill="#e91e8c" />
+                     <circle cx="182" cy="44" r="8" fill="#4c8fa8" />
                      <circle
                         cx="58"
                         cy="146"
                         r="10"
-                        fill="#7c3aed"
+                        fill="#b07d5a"
                         opacity="0.3"
                      />
                   </svg>
                </div>
                <div class="p-6">
                   <div class="flex items-start justify-between mb-3">
-                     <h3 class="font-bold text-white text-lg">
+                     <h3 class="font-bold text-brand-ink text-lg">
                         Blog Post, Weather API integration
                      </h3>
                      <div class="arrow-btn flex-shrink-0 ml-3">↗</div>
                   </div>
-                  <ul class="text-slate-300 text-sm space-y-1 mb-4">
+                  <ul class="text-brand-brown text-sm space-y-1 mb-4">
                      <li>
                         • Developed a blog that integrates weather data through
                         API
@@ -2212,11 +2925,11 @@
             <!-- Project 7 — Bizbot -->
             <div
                class="grad-border rounded-2xl overflow-hidden"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
                <div
                   class="h-48 flex items-center justify-center"
-                  style="background: linear-gradient(135deg, #0f1123, #1e1b4b)"
+                  style="background: linear-gradient(135deg, rgb(var(--c-surface)), rgb(var(--c-blue-soft)))"
                >
                   <svg
                      viewBox="0 0 240 192"
@@ -2230,12 +2943,12 @@
                         width="136"
                         height="78"
                         rx="18"
-                        fill="rgba(233,30,140,0.12)"
+                        fill="rgba(76,143,168,0.12)"
                         stroke="rgba(255,255,255,0.15)"
                      />
                      <path
                         d="M88 58v-12a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8v12"
-                        stroke="#f8fafc"
+                        stroke="#3a748c"
                         stroke-width="6"
                         stroke-linecap="round"
                         stroke-linejoin="round"
@@ -2246,37 +2959,37 @@
                         width="92"
                         height="46"
                         rx="10"
-                        fill="rgba(124,58,237,0.2)"
+                        fill="rgba(176,125,90,0.2)"
                      />
                      <path
                         d="M74 104h92"
-                        stroke="#f8fafc"
+                        stroke="#3a748c"
                         stroke-width="6"
                         stroke-linecap="round"
                      />
                      <path
                         d="M96 96h48"
-                        stroke="#e91e8c"
+                        stroke="#4c8fa8"
                         stroke-width="6"
                         stroke-linecap="round"
                      />
-                     <circle cx="86" cy="96" r="5" fill="#f8fafc" />
-                     <circle cx="158" cy="96" r="5" fill="#f8fafc" />
+                     <circle cx="86" cy="96" r="5" fill="#b07d5a" />
+                     <circle cx="158" cy="96" r="5" fill="#b07d5a" />
                      <path
                         d="M170 54l20-20"
-                        stroke="#7c3aed"
+                        stroke="#b07d5a"
                         stroke-width="6"
                         stroke-linecap="round"
                      />
-                     <circle cx="188" cy="34" r="8" fill="#e91e8c" />
+                     <circle cx="188" cy="34" r="8" fill="#4c8fa8" />
                   </svg>
                </div>
                <div class="p-6">
                   <div class="flex items-start justify-between mb-3">
-                     <h3 class="font-bold text-white text-lg">Bizbot</h3>
+                     <h3 class="font-bold text-brand-ink text-lg">Bizbot</h3>
                      <div class="arrow-btn flex-shrink-0 ml-3">↗</div>
                   </div>
-                  <ul class="text-slate-300 text-sm space-y-1 mb-4">
+                  <ul class="text-brand-brown text-sm space-y-1 mb-4">
                      <li>• Developed an AI-based Bangla business assistant</li>
                      <li>
                         • Implemented natural language processing for user
@@ -2300,8 +3013,8 @@
       <section id="education" class="py-24 px-6 max-w-5xl mx-auto">
          <div class="text-center mb-14">
             <div class="section-label">EDUCATION</div>
-            <h2 class="text-5xl font-black text-white mb-4">Education</h2>
-            <p class="text-slate-400">
+            <h2 class="text-5xl font-black text-brand-ink mb-4">Education</h2>
+            <p class="text-brand-cocoa">
                Academic background and certifications.
             </p>
          </div>
@@ -2310,7 +3023,7 @@
             <!-- BSc -->
             <div
                class="grad-border rounded-2xl p-6"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
                <div class="flex items-start gap-4">
                   <div class="fact-icon mt-1">
@@ -2318,7 +3031,7 @@
                         width="16"
                         height="16"
                         fill="none"
-                        stroke="#e91e8c"
+                        stroke="#4c8fa8"
                         stroke-width="2"
                         viewBox="0 0 24 24"
                      >
@@ -2327,17 +3040,17 @@
                      </svg>
                   </div>
                   <div>
-                     <h3 class="font-bold text-white text-base mb-1">
+                     <h3 class="font-bold text-brand-ink text-base mb-1">
                         Bachelor of Science in Computer Science &amp;
                         Engineering
                      </h3>
-                     <p class="text-brand-pink text-sm font-semibold mb-2">
+                     <p class="text-brand-blue-deep text-sm font-semibold mb-2">
                         University of Asia Pacific
                      </p>
-                     <p class="text-slate-400 text-sm mb-1">
+                     <p class="text-brand-cocoa text-sm mb-1">
                         Graduated: July, 2026
                      </p>
-                     <p class="text-slate-300 text-sm font-semibold">
+                     <p class="text-brand-brown text-sm font-semibold">
                         CGPA: 3.95
                      </p>
                   </div>
@@ -2347,7 +3060,7 @@
             <!-- HSC -->
             <div
                class="grad-border rounded-2xl p-6"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
                <div class="flex items-start gap-4">
                   <div class="fact-icon mt-1">
@@ -2355,7 +3068,7 @@
                         width="16"
                         height="16"
                         fill="none"
-                        stroke="#e91e8c"
+                        stroke="#4c8fa8"
                         stroke-width="2"
                         viewBox="0 0 24 24"
                      >
@@ -2364,14 +3077,14 @@
                      </svg>
                   </div>
                   <div>
-                     <h3 class="font-bold text-white text-base mb-1">
+                     <h3 class="font-bold text-brand-ink text-base mb-1">
                         Higher Secondary Certificate
                      </h3>
-                     <p class="text-brand-pink text-sm font-semibold mb-2">
+                     <p class="text-brand-blue-deep text-sm font-semibold mb-2">
                         Kalikapur Abdul Matin Khashru Govt. College
                      </p>
-                     <p class="text-slate-400 text-sm mb-1">2020</p>
-                     <p class="text-slate-300 text-sm font-semibold">
+                     <p class="text-brand-cocoa text-sm mb-1">2020</p>
+                     <p class="text-brand-brown text-sm font-semibold">
                         GPA: 4.78
                      </p>
                   </div>
@@ -2381,7 +3094,7 @@
             <!-- SSC -->
             <div
                class="grad-border rounded-2xl p-6"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
                <div class="flex items-start gap-4">
                   <div class="fact-icon mt-1">
@@ -2389,7 +3102,7 @@
                         width="16"
                         height="16"
                         fill="none"
-                        stroke="#e91e8c"
+                        stroke="#4c8fa8"
                         stroke-width="2"
                         viewBox="0 0 24 24"
                      >
@@ -2398,14 +3111,14 @@
                      </svg>
                   </div>
                   <div>
-                     <h3 class="font-bold text-white text-base mb-1">
+                     <h3 class="font-bold text-brand-ink text-base mb-1">
                         Secondary School Certificate
                      </h3>
-                     <p class="text-brand-pink text-sm font-semibold mb-2">
+                     <p class="text-brand-blue-deep text-sm font-semibold mb-2">
                         Burichong Ananda Pilot Govt. High School
                      </p>
-                     <p class="text-slate-400 text-sm mb-1">2018</p>
-                     <p class="text-slate-300 text-sm font-semibold">
+                     <p class="text-brand-cocoa text-sm mb-1">2018</p>
+                     <p class="text-brand-brown text-sm font-semibold">
                         GPA: 4.56
                      </p>
                   </div>
@@ -2418,118 +3131,118 @@
       <section id="certifications" class="py-24 px-6 max-w-6xl mx-auto">
          <div class="text-center mb-16">
             <div class="section-label">ACHIEVEMENTS</div>
-            <h2 class="text-5xl font-black text-white mb-4">
+            <h2 class="text-5xl font-black text-brand-ink mb-4">
                Certifications &amp; Awards
             </h2>
-            <p class="text-slate-400">
+            <p class="text-brand-cocoa">
                Click on any card to inspect the full credential in high resolution.
             </p>
          </div>
 
          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             <article
-               class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-pink-500/10 flex flex-col"
-               style="background: rgba(255, 255, 255, 0.03)"
+               class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-blue/25 flex flex-col"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
-               <button type="button" data-cert-src="Vice Chancellor Award.JPG" data-cert-title="Vice Chancellor Award (7 Times)" data-cert-issuer="University of Asia Pacific" aria-label="View Vice Chancellor Award certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-pink"></button>
-               <div class="relative h-48 overflow-hidden bg-slate-900">
+               <button type="button" data-cert-src="Vice Chancellor Award.JPG" data-cert-title="Vice Chancellor Award (7 Times)" data-cert-issuer="University of Asia Pacific" aria-label="View Vice Chancellor Award certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue-deep"></button>
+               <div class="relative h-48 overflow-hidden bg-brand-cream-alt">
                   <img src="Vice Chancellor Award.JPG" alt="Vice Chancellor Award" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
-                     <span class="px-4 py-1.5 rounded-full bg-brand-pink text-white text-xs font-semibold tracking-wide shadow-lg">View Photo</span>
+                  <div class="absolute inset-0 bg-brand-scrim/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
+                     <span class="px-4 py-1.5 rounded-full bg-brand-blue text-brand-on-accent text-xs font-semibold tracking-wide shadow-lg">View Photo</span>
                   </div>
                </div>
                <div class="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                     <span class="text-xs font-semibold uppercase tracking-wider text-brand-pink">Academic Excellence</span>
-                     <h3 class="text-lg font-bold text-white mt-1 group-hover:text-brand-pink transition-colors">Vice Chancellor Award (7x)</h3>
+                     <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue-deep">Academic Excellence</span>
+                     <h3 class="text-lg font-bold text-brand-ink mt-1 group-hover:text-brand-blue-deep transition-colors">Vice Chancellor Award (7x)</h3>
                   </div>
-                  <p class="text-slate-400 text-sm mt-3">University of Asia Pacific</p>
+                  <p class="text-brand-cocoa text-sm mt-3">University of Asia Pacific</p>
                </div>
             </article>
 
-            <article class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-pink-500/10 flex flex-col" style="background: rgba(255, 255, 255, 0.03)">
-               <button type="button" data-cert-src="Deep Learning and Reinforcement Learning, IBM (Coursera).png" data-cert-title="Deep Learning and Reinforcement Learning" data-cert-issuer="IBM · Coursera" aria-label="View Deep Learning and Reinforcement Learning certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-pink"></button>
-               <div class="relative h-48 overflow-hidden bg-slate-900">
+            <article class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-blue/25 flex flex-col" style="background: rgb(var(--c-surface) / 0.55)">
+               <button type="button" data-cert-src="Deep Learning and Reinforcement Learning, IBM (Coursera).png" data-cert-title="Deep Learning and Reinforcement Learning" data-cert-issuer="IBM · Coursera" aria-label="View Deep Learning and Reinforcement Learning certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue-deep"></button>
+               <div class="relative h-48 overflow-hidden bg-brand-cream-alt">
                   <img src="Deep Learning and Reinforcement Learning, IBM (Coursera).png" alt="Deep Learning and Reinforcement Learning certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-brand-pink text-white text-xs font-semibold tracking-wide shadow-lg">View Certificate</span></div>
+                  <div class="absolute inset-0 bg-brand-scrim/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-brand-blue text-brand-on-accent text-xs font-semibold tracking-wide shadow-lg">View Certificate</span></div>
                </div>
-               <div class="p-6 flex-1 flex flex-col justify-between"><div><span class="text-xs font-semibold uppercase tracking-wider text-brand-pink">AI &amp; Deep Learning</span><h3 class="text-lg font-bold text-white mt-1 group-hover:text-brand-pink transition-colors">Deep Learning &amp; Reinforcement Learning</h3></div><p class="text-slate-400 text-sm mt-3">IBM (Coursera)</p></div>
+               <div class="p-6 flex-1 flex flex-col justify-between"><div><span class="text-xs font-semibold uppercase tracking-wider text-brand-blue-deep">AI &amp; Deep Learning</span><h3 class="text-lg font-bold text-brand-ink mt-1 group-hover:text-brand-blue-deep transition-colors">Deep Learning &amp; Reinforcement Learning</h3></div><p class="text-brand-cocoa text-sm mt-3">IBM (Coursera)</p></div>
             </article>
 
-            <article class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-pink-500/10 flex flex-col" style="background: rgba(255, 255, 255, 0.03)">
-               <button type="button" data-cert-src="Machine Learning with Python, IBM (Coursera).png" data-cert-title="Machine Learning with Python" data-cert-issuer="IBM · Coursera" aria-label="View Machine Learning with Python certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-pink"></button>
-               <div class="relative h-48 overflow-hidden bg-slate-900"><img src="Machine Learning with Python, IBM (Coursera).png" alt="Machine Learning with Python certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-brand-pink text-white text-xs font-semibold tracking-wide shadow-lg">View Certificate</span></div></div>
-               <div class="p-6 flex-1 flex flex-col justify-between"><div><span class="text-xs font-semibold uppercase tracking-wider text-brand-pink">Machine Learning</span><h3 class="text-lg font-bold text-white mt-1 group-hover:text-brand-pink transition-colors">Machine Learning with Python</h3></div><p class="text-slate-400 text-sm mt-3">IBM (Coursera)</p></div>
+            <article class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-blue/25 flex flex-col" style="background: rgb(var(--c-surface) / 0.55)">
+               <button type="button" data-cert-src="Machine Learning with Python, IBM (Coursera).png" data-cert-title="Machine Learning with Python" data-cert-issuer="IBM · Coursera" aria-label="View Machine Learning with Python certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue-deep"></button>
+               <div class="relative h-48 overflow-hidden bg-brand-cream-alt"><img src="Machine Learning with Python, IBM (Coursera).png" alt="Machine Learning with Python certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div class="absolute inset-0 bg-brand-scrim/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-brand-blue text-brand-on-accent text-xs font-semibold tracking-wide shadow-lg">View Certificate</span></div></div>
+               <div class="p-6 flex-1 flex flex-col justify-between"><div><span class="text-xs font-semibold uppercase tracking-wider text-brand-blue-deep">Machine Learning</span><h3 class="text-lg font-bold text-brand-ink mt-1 group-hover:text-brand-blue-deep transition-colors">Machine Learning with Python</h3></div><p class="text-brand-cocoa text-sm mt-3">IBM (Coursera)</p></div>
             </article>
 
-            <article class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-pink-500/10 flex flex-col" style="background: rgba(255, 255, 255, 0.03)">
-               <button type="button" data-cert-src="Python Basics, University of Michigan (Coursera).png" data-cert-title="Python Basics" data-cert-issuer="University of Michigan · Coursera" aria-label="View Python Basics certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-pink"></button>
-               <div class="relative h-48 overflow-hidden bg-slate-900"><img src="Python Basics, University of Michigan (Coursera).png" alt="Python Basics certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-brand-pink text-white text-xs font-semibold tracking-wide shadow-lg">View Certificate</span></div></div>
-               <div class="p-6 flex-1 flex flex-col justify-between"><div><span class="text-xs font-semibold uppercase tracking-wider text-brand-pink">Programming</span><h3 class="text-lg font-bold text-white mt-1 group-hover:text-brand-pink transition-colors">Python Basics</h3></div><p class="text-slate-400 text-sm mt-3">University of Michigan (Coursera)</p></div>
+            <article class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-blue/25 flex flex-col" style="background: rgb(var(--c-surface) / 0.55)">
+               <button type="button" data-cert-src="Python Basics, University of Michigan (Coursera).png" data-cert-title="Python Basics" data-cert-issuer="University of Michigan · Coursera" aria-label="View Python Basics certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue-deep"></button>
+               <div class="relative h-48 overflow-hidden bg-brand-cream-alt"><img src="Python Basics, University of Michigan (Coursera).png" alt="Python Basics certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div class="absolute inset-0 bg-brand-scrim/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-brand-blue text-brand-on-accent text-xs font-semibold tracking-wide shadow-lg">View Certificate</span></div></div>
+               <div class="p-6 flex-1 flex flex-col justify-between"><div><span class="text-xs font-semibold uppercase tracking-wider text-brand-blue-deep">Programming</span><h3 class="text-lg font-bold text-brand-ink mt-1 group-hover:text-brand-blue-deep transition-colors">Python Basics</h3></div><p class="text-brand-cocoa text-sm mt-3">University of Michigan (Coursera)</p></div>
             </article>
 
-            <article class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-pink-500/10 flex flex-col" style="background: rgba(255, 255, 255, 0.03)">
-               <button type="button" data-cert-src="Data Science Math Skills, Duke University (Coursera).png" data-cert-title="Data Science Math Skills" data-cert-issuer="Duke University · Coursera" aria-label="View Data Science Math Skills certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-pink"></button>
-               <div class="relative h-48 overflow-hidden bg-slate-900"><img src="Data Science Math Skills, Duke University (Coursera).png" alt="Data Science Math Skills certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-brand-pink text-white text-xs font-semibold tracking-wide shadow-lg">View Certificate</span></div></div>
-               <div class="p-6 flex-1 flex flex-col justify-between"><div><span class="text-xs font-semibold uppercase tracking-wider text-brand-pink">Mathematics &amp; Data</span><h3 class="text-lg font-bold text-white mt-1 group-hover:text-brand-pink transition-colors">Data Science Math Skills</h3></div><p class="text-slate-400 text-sm mt-3">Duke University (Coursera)</p></div>
+            <article class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-blue/25 flex flex-col" style="background: rgb(var(--c-surface) / 0.55)">
+               <button type="button" data-cert-src="Data Science Math Skills, Duke University (Coursera).png" data-cert-title="Data Science Math Skills" data-cert-issuer="Duke University · Coursera" aria-label="View Data Science Math Skills certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue-deep"></button>
+               <div class="relative h-48 overflow-hidden bg-brand-cream-alt"><img src="Data Science Math Skills, Duke University (Coursera).png" alt="Data Science Math Skills certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div class="absolute inset-0 bg-brand-scrim/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-brand-blue text-brand-on-accent text-xs font-semibold tracking-wide shadow-lg">View Certificate</span></div></div>
+               <div class="p-6 flex-1 flex flex-col justify-between"><div><span class="text-xs font-semibold uppercase tracking-wider text-brand-blue-deep">Mathematics &amp; Data</span><h3 class="text-lg font-bold text-brand-ink mt-1 group-hover:text-brand-blue-deep transition-colors">Data Science Math Skills</h3></div><p class="text-brand-cocoa text-sm mt-3">Duke University (Coursera)</p></div>
             </article>
 
-            <article class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-pink-500/10 flex flex-col" style="background: rgba(255, 255, 255, 0.03)">
-               <button type="button" data-cert-src="Hands-on Data Science A Complete Data Science Bootcamp, University of Asia Pacific.png" data-cert-title="Hands-on Data Science: A Complete Data Science Bootcamp" data-cert-issuer="University of Asia Pacific" aria-label="View Hands-on Data Science Bootcamp certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-pink"></button>
-               <div class="relative h-48 overflow-hidden bg-slate-900"><img src="Hands-on Data Science A Complete Data Science Bootcamp, University of Asia Pacific.png" alt="Hands-on Data Science Bootcamp certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-brand-pink text-white text-xs font-semibold tracking-wide shadow-lg">View Certificate</span></div></div>
-               <div class="p-6 flex-1 flex flex-col justify-between"><div><span class="text-xs font-semibold uppercase tracking-wider text-brand-pink">Bootcamp</span><h3 class="text-lg font-bold text-white mt-1 group-hover:text-brand-pink transition-colors">Hands-on Data Science Bootcamp</h3></div><p class="text-slate-400 text-sm mt-3">University of Asia Pacific</p></div>
+            <article class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-blue/25 flex flex-col" style="background: rgb(var(--c-surface) / 0.55)">
+               <button type="button" data-cert-src="Hands-on Data Science A Complete Data Science Bootcamp, University of Asia Pacific.png" data-cert-title="Hands-on Data Science: A Complete Data Science Bootcamp" data-cert-issuer="University of Asia Pacific" aria-label="View Hands-on Data Science Bootcamp certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue-deep"></button>
+               <div class="relative h-48 overflow-hidden bg-brand-cream-alt"><img src="Hands-on Data Science A Complete Data Science Bootcamp, University of Asia Pacific.png" alt="Hands-on Data Science Bootcamp certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div class="absolute inset-0 bg-brand-scrim/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-brand-blue text-brand-on-accent text-xs font-semibold tracking-wide shadow-lg">View Certificate</span></div></div>
+               <div class="p-6 flex-1 flex flex-col justify-between"><div><span class="text-xs font-semibold uppercase tracking-wider text-brand-blue-deep">Bootcamp</span><h3 class="text-lg font-bold text-brand-ink mt-1 group-hover:text-brand-blue-deep transition-colors">Hands-on Data Science Bootcamp</h3></div><p class="text-brand-cocoa text-sm mt-3">University of Asia Pacific</p></div>
             </article>
 
-            <article class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-pink-500/10 flex flex-col" style="background: rgba(255, 255, 255, 0.03)">
-               <button type="button" data-cert-src="Data Science &amp; Analytics, HP LIFE.png" data-cert-title="Data Science &amp; Analytics" data-cert-issuer="HP LIFE" aria-label="View Data Science and Analytics certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-pink"></button>
-               <div class="relative h-48 overflow-hidden bg-slate-900"><img src="Data Science &amp; Analytics, HP LIFE.png" alt="Data Science and Analytics certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-brand-pink text-white text-xs font-semibold tracking-wide shadow-lg">View Certificate</span></div></div>
-               <div class="p-6 flex-1 flex flex-col justify-between"><div><span class="text-xs font-semibold uppercase tracking-wider text-brand-pink">Analytics</span><h3 class="text-lg font-bold text-white mt-1 group-hover:text-brand-pink transition-colors">Data Science &amp; Analytics</h3></div><p class="text-slate-400 text-sm mt-3">HP LIFE</p></div>
+            <article class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-blue/25 flex flex-col" style="background: rgb(var(--c-surface) / 0.55)">
+               <button type="button" data-cert-src="Data Science &amp; Analytics, HP LIFE.png" data-cert-title="Data Science &amp; Analytics" data-cert-issuer="HP LIFE" aria-label="View Data Science and Analytics certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue-deep"></button>
+               <div class="relative h-48 overflow-hidden bg-brand-cream-alt"><img src="Data Science &amp; Analytics, HP LIFE.png" alt="Data Science and Analytics certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div class="absolute inset-0 bg-brand-scrim/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-brand-blue text-brand-on-accent text-xs font-semibold tracking-wide shadow-lg">View Certificate</span></div></div>
+               <div class="p-6 flex-1 flex flex-col justify-between"><div><span class="text-xs font-semibold uppercase tracking-wider text-brand-blue-deep">Analytics</span><h3 class="text-lg font-bold text-brand-ink mt-1 group-hover:text-brand-blue-deep transition-colors">Data Science &amp; Analytics</h3></div><p class="text-brand-cocoa text-sm mt-3">HP LIFE</p></div>
             </article>
 
-            <article class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-pink-500/10 flex flex-col" style="background: rgba(255, 255, 255, 0.03)">
-               <button type="button" data-cert-src="AI for Beginners, HP LIFE.png" data-cert-title="AI for Beginners" data-cert-issuer="HP LIFE" aria-label="View AI for Beginners certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-pink"></button>
-               <div class="relative h-48 overflow-hidden bg-slate-900"><img src="AI for Beginners, HP LIFE.png" alt="AI for Beginners certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-brand-pink text-white text-xs font-semibold tracking-wide shadow-lg">View Certificate</span></div></div>
-               <div class="p-6 flex-1 flex flex-col justify-between"><div><span class="text-xs font-semibold uppercase tracking-wider text-brand-pink">Artificial Intelligence</span><h3 class="text-lg font-bold text-white mt-1 group-hover:text-brand-pink transition-colors">AI for Beginners</h3></div><p class="text-slate-400 text-sm mt-3">HP LIFE</p></div>
+            <article class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-blue/25 flex flex-col" style="background: rgb(var(--c-surface) / 0.55)">
+               <button type="button" data-cert-src="AI for Beginners, HP LIFE.png" data-cert-title="AI for Beginners" data-cert-issuer="HP LIFE" aria-label="View AI for Beginners certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue-deep"></button>
+               <div class="relative h-48 overflow-hidden bg-brand-cream-alt"><img src="AI for Beginners, HP LIFE.png" alt="AI for Beginners certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div class="absolute inset-0 bg-brand-scrim/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-brand-blue text-brand-on-accent text-xs font-semibold tracking-wide shadow-lg">View Certificate</span></div></div>
+               <div class="p-6 flex-1 flex flex-col justify-between"><div><span class="text-xs font-semibold uppercase tracking-wider text-brand-blue-deep">Artificial Intelligence</span><h3 class="text-lg font-bold text-brand-ink mt-1 group-hover:text-brand-blue-deep transition-colors">AI for Beginners</h3></div><p class="text-brand-cocoa text-sm mt-3">HP LIFE</p></div>
             </article>
 
-            <article class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-pink-500/10 flex flex-col" style="background: rgba(255, 255, 255, 0.03)">
-               <button type="button" data-cert-src="Hackathon.jpeg" data-cert-title="University Hackathon Participation" data-cert-issuer="Competition &amp; Innovation" aria-label="View University Hackathon certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-pink"></button>
-               <div class="relative h-48 overflow-hidden bg-slate-900"><img src="Hackathon.jpeg" alt="Hackathon certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-brand-pink text-white text-xs font-semibold tracking-wide shadow-lg">View Certificate</span></div></div>
-               <div class="p-6 flex-1 flex flex-col justify-between"><div><span class="text-xs font-semibold uppercase tracking-wider text-brand-pink">Competition</span><h3 class="text-lg font-bold text-white mt-1 group-hover:text-brand-pink transition-colors">University Hackathon</h3></div><p class="text-slate-400 text-sm mt-3">Certificate of Appreciation</p></div>
+            <article class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-blue/25 flex flex-col" style="background: rgb(var(--c-surface) / 0.55)">
+               <button type="button" data-cert-src="Hackathon.jpeg" data-cert-title="University Hackathon Participation" data-cert-issuer="Competition &amp; Innovation" aria-label="View University Hackathon certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue-deep"></button>
+               <div class="relative h-48 overflow-hidden bg-brand-cream-alt"><img src="Hackathon.jpeg" alt="Hackathon certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div class="absolute inset-0 bg-brand-scrim/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-brand-blue text-brand-on-accent text-xs font-semibold tracking-wide shadow-lg">View Certificate</span></div></div>
+               <div class="p-6 flex-1 flex flex-col justify-between"><div><span class="text-xs font-semibold uppercase tracking-wider text-brand-blue-deep">Competition</span><h3 class="text-lg font-bold text-brand-ink mt-1 group-hover:text-brand-blue-deep transition-colors">University Hackathon</h3></div><p class="text-brand-cocoa text-sm mt-3">Certificate of Appreciation</p></div>
             </article>
 
-            <article class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-pink-500/10 flex flex-col" style="background: rgba(255, 255, 255, 0.03)">
-               <button type="button" data-cert-src="Ideathon.jpeg" data-cert-title="University Ideathon Achievement" data-cert-issuer="Innovation &amp; Pitching" aria-label="View University Ideathon certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-pink"></button>
-               <div class="relative h-48 overflow-hidden bg-slate-900"><img src="Ideathon.jpeg" alt="Ideathon certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-brand-pink text-white text-xs font-semibold tracking-wide shadow-lg">View Certificate</span></div></div>
-               <div class="p-6 flex-1 flex flex-col justify-between"><div><span class="text-xs font-semibold uppercase tracking-wider text-brand-pink">Competition</span><h3 class="text-lg font-bold text-white mt-1 group-hover:text-brand-pink transition-colors">University Ideathon</h3></div><p class="text-slate-400 text-sm mt-3">Certificate of Achievement</p></div>
+            <article class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-blue/25 flex flex-col" style="background: rgb(var(--c-surface) / 0.55)">
+               <button type="button" data-cert-src="Ideathon.jpeg" data-cert-title="University Ideathon Achievement" data-cert-issuer="Innovation &amp; Pitching" aria-label="View University Ideathon certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue-deep"></button>
+               <div class="relative h-48 overflow-hidden bg-brand-cream-alt"><img src="Ideathon.jpeg" alt="Ideathon certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div class="absolute inset-0 bg-brand-scrim/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-brand-blue text-brand-on-accent text-xs font-semibold tracking-wide shadow-lg">View Certificate</span></div></div>
+               <div class="p-6 flex-1 flex flex-col justify-between"><div><span class="text-xs font-semibold uppercase tracking-wider text-brand-blue-deep">Competition</span><h3 class="text-lg font-bold text-brand-ink mt-1 group-hover:text-brand-blue-deep transition-colors">University Ideathon</h3></div><p class="text-brand-cocoa text-sm mt-3">Certificate of Achievement</p></div>
             </article>
 
-            <article class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-pink-500/10 flex flex-col" style="background: rgba(255, 255, 255, 0.03)">
-               <button type="button" data-cert-src="Math Olympiad.jpg" data-cert-title="Math Olympiad Participation" data-cert-issuer="Analytical Problem Solving" aria-label="View Math Olympiad certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-pink"></button>
-               <div class="relative h-48 overflow-hidden bg-slate-900"><img src="Math Olympiad.jpg" alt="Math Olympiad certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-brand-pink text-white text-xs font-semibold tracking-wide shadow-lg">View Certificate</span></div></div>
-               <div class="p-6 flex-1 flex flex-col justify-between"><div><span class="text-xs font-semibold uppercase tracking-wider text-brand-pink">Olympiad</span><h3 class="text-lg font-bold text-white mt-1 group-hover:text-brand-pink transition-colors">Math Olympiad</h3></div><p class="text-slate-400 text-sm mt-3">Certificate of Participation</p></div>
+            <article class="grad-border rounded-2xl overflow-hidden group relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-blue/25 flex flex-col" style="background: rgb(var(--c-surface) / 0.55)">
+               <button type="button" data-cert-src="Math Olympiad.jpg" data-cert-title="Math Olympiad Participation" data-cert-issuer="Analytical Problem Solving" aria-label="View Math Olympiad certificate" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue-deep"></button>
+               <div class="relative h-48 overflow-hidden bg-brand-cream-alt"><img src="Math Olympiad.jpg" alt="Math Olympiad certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div class="absolute inset-0 bg-brand-scrim/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-brand-blue text-brand-on-accent text-xs font-semibold tracking-wide shadow-lg">View Certificate</span></div></div>
+               <div class="p-6 flex-1 flex flex-col justify-between"><div><span class="text-xs font-semibold uppercase tracking-wider text-brand-blue-deep">Olympiad</span><h3 class="text-lg font-bold text-brand-ink mt-1 group-hover:text-brand-blue-deep transition-colors">Math Olympiad</h3></div><p class="text-brand-cocoa text-sm mt-3">Certificate of Participation</p></div>
             </article>
          </div>
       </section>
 
       <div
          id="certModal"
-         class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6"
+         class="fixed inset-0 z-[60] hidden items-center justify-center bg-brand-scrim/70 backdrop-blur-md p-4 sm:p-6"
          role="dialog"
          aria-modal="true"
          aria-labelledby="certModalTitle"
          aria-hidden="true"
       >
-         <div class="relative max-w-4xl w-full rounded-2xl grad-border bg-slate-950/95 p-3 sm:p-5 shadow-2xl">
-            <button type="button" id="certModalClose" aria-label="Close certificate preview" class="absolute -top-4 -right-4 sm:top-4 sm:right-4 z-10 w-10 h-10 rounded-full bg-brand-pink text-white flex items-center justify-center shadow-lg hover:bg-pink-600 hover:scale-110 transition-all">
+         <div class="relative max-w-4xl w-full rounded-2xl grad-border bg-brand-cream/95 p-3 sm:p-5 shadow-2xl">
+            <button type="button" id="certModalClose" aria-label="Close certificate preview" class="absolute -top-4 -right-4 sm:top-4 sm:right-4 z-10 w-10 h-10 rounded-full bg-brand-blue text-brand-on-accent flex items-center justify-center shadow-lg hover:bg-brand-blue-deep hover:scale-110 transition-all">
                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
             </button>
-            <div class="overflow-hidden rounded-xl bg-black/50 flex items-center justify-center max-h-[75vh]">
+            <div class="overflow-hidden rounded-xl bg-brand-scrim/80 flex items-center justify-center max-h-[75vh]">
                <img id="certModalImg" src="" alt="" class="max-h-[75vh] w-auto object-contain rounded-lg" />
             </div>
             <div class="mt-4 text-center px-2">
-               <h3 id="certModalTitle" class="text-lg sm:text-xl font-bold text-white"></h3>
-               <p id="certModalIssuer" class="text-brand-pink text-sm font-medium mt-0.5"></p>
+               <h3 id="certModalTitle" class="text-lg sm:text-xl font-bold text-brand-ink"></h3>
+               <p id="certModalIssuer" class="text-brand-blue-deep text-sm font-medium mt-0.5"></p>
             </div>
          </div>
       </div>
@@ -2538,8 +3251,8 @@
       <section id="contact" class="py-24 px-6 max-w-5xl mx-auto">
          <div class="text-center mb-14">
             <div class="section-label">CONTACT</div>
-            <h2 class="text-5xl font-black text-white mb-4">Get In Touch</h2>
-            <p class="text-slate-400">
+            <h2 class="text-5xl font-black text-brand-ink mb-4">Get In Touch</h2>
+            <p class="text-brand-cocoa">
                Let's collaborate on your next project — I usually reply within
                24 hours.
             </p>
@@ -2549,10 +3262,10 @@
             <!-- Contact info -->
             <div
                class="grad-border rounded-2xl p-8"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
-               <h3 class="font-bold text-white text-xl mb-2">Let's Connect</h3>
-               <p class="text-slate-400 text-sm mb-8">
+               <h3 class="font-bold text-brand-ink text-xl mb-2">Let's Connect</h3>
+               <p class="text-brand-cocoa text-sm mb-8">
                   Available for new opportunities and collaborations.
                </p>
 
@@ -2563,7 +3276,7 @@
                            width="16"
                            height="16"
                            fill="none"
-                           stroke="#e91e8c"
+                           stroke="#4c8fa8"
                            stroke-width="2"
                            viewBox="0 0 24 24"
                         >
@@ -2573,11 +3286,11 @@
                      </div>
                      <div>
                         <div
-                           class="text-xs text-slate-500 uppercase tracking-wider"
+                           class="text-xs text-brand-cocoa uppercase tracking-wider"
                         >
                            Email
                         </div>
-                        <div class="text-white text-sm">
+                        <div class="text-brand-ink text-sm">
                            sabbirac75@gmail.com
                         </div>
                      </div>
@@ -2588,7 +3301,7 @@
                            width="16"
                            height="16"
                            fill="none"
-                           stroke="#e91e8c"
+                           stroke="#4c8fa8"
                            stroke-width="2"
                            viewBox="0 0 24 24"
                         >
@@ -2599,11 +3312,11 @@
                      </div>
                      <div>
                         <div
-                           class="text-xs text-slate-500 uppercase tracking-wider"
+                           class="text-xs text-brand-cocoa uppercase tracking-wider"
                         >
                            Phone
                         </div>
-                        <div class="text-white text-sm">+8801518962868</div>
+                        <div class="text-brand-ink text-sm">+8801518962868</div>
                      </div>
                   </div>
                   <div class="flex items-center gap-4">
@@ -2612,7 +3325,7 @@
                            width="16"
                            height="16"
                            fill="none"
-                           stroke="#e91e8c"
+                           stroke="#4c8fa8"
                            stroke-width="2"
                            viewBox="0 0 24 24"
                         >
@@ -2624,11 +3337,11 @@
                      </div>
                      <div>
                         <div
-                           class="text-xs text-slate-500 uppercase tracking-wider"
+                           class="text-xs text-brand-cocoa uppercase tracking-wider"
                         >
                            Location
                         </div>
-                        <div class="text-white text-sm">
+                        <div class="text-brand-ink text-sm">
                            Dhanmondi, Dhaka, Bangladesh
                         </div>
                      </div>
@@ -2636,7 +3349,7 @@
                </div>
 
                <div
-                  class="border-t border-white border-opacity-10 pt-6 flex gap-3"
+                  class="border-t border-brand-sand/70 pt-6 flex gap-3"
                >
                   <a href="https://github.com/oxishtiak" class="icon-btn">
                      <svg
@@ -2687,12 +3400,12 @@
             <form
                id="contact-form"
                class="grad-border rounded-2xl p-8"
-               style="background: rgba(255, 255, 255, 0.03)"
+               style="background: rgb(var(--c-surface) / 0.55)"
             >
                <div class="grid grid-cols-2 gap-4 mb-4">
                   <div>
                      <label
-                        class="text-xs text-slate-400 uppercase tracking-wider block mb-2"
+                        class="text-xs text-brand-cocoa uppercase tracking-wider block mb-2"
                         >Name</label
                      >
                      <input
@@ -2704,7 +3417,7 @@
                   </div>
                   <div>
                      <label
-                        class="text-xs text-slate-400 uppercase tracking-wider block mb-2"
+                        class="text-xs text-brand-cocoa uppercase tracking-wider block mb-2"
                         >Email</label
                      >
                      <input
@@ -2717,7 +3430,7 @@
                </div>
                <div class="mb-4">
                   <label
-                     class="text-xs text-slate-400 uppercase tracking-wider block mb-2"
+                     class="text-xs text-brand-cocoa uppercase tracking-wider block mb-2"
                      >Subject</label
                   >
                   <input
@@ -2729,7 +3442,7 @@
                </div>
                <div class="mb-6">
                   <label
-                     class="text-xs text-slate-400 uppercase tracking-wider block mb-2"
+                     class="text-xs text-brand-cocoa uppercase tracking-wider block mb-2"
                      >Message</label
                   >
                   <textarea
@@ -2746,13 +3459,13 @@
 
       <!-- ===== FOOTER ===== -->
       <footer
-         class="border-t border-white border-opacity-5 py-8 px-6 flex flex-col md:flex-row items-center justify-between max-w-full"
+         class="border-t border-brand-sand/70 py-10 px-6 flex flex-col md:flex-row items-center justify-between max-w-full gap-4"
       >
          <div>
-            <p class="text-brand-pink font-bold">
+            <p class="text-brand-blue-deep font-bold">
                &lt;Ishtiak Ahmed Sabbir/&gt;
             </p>
-            <p class="text-slate-600 text-sm mt-1">
+            <p class="text-brand-cocoa text-sm mt-1">
                © 2026 Ishtiak Ahmed Sabbir. All rights reserved.
             </p>
          </div>
@@ -2761,11 +3474,11 @@
             style="
                background: radial-gradient(
                   circle at 30% 30%,
-                  rgba(233, 30, 140, 0.22),
-                  rgba(124, 58, 237, 0.16)
+                  rgb(var(--c-accent) / 0.22),
+                  rgb(var(--c-caramel) / 0.16)
                );
-               border: 1px solid rgba(233, 30, 140, 0.28);
-               box-shadow: 0 0 30px rgba(233, 30, 140, 0.18);
+               border: 1px solid rgb(var(--c-accent) / 0.28);
+               box-shadow: 0 0 30px rgb(var(--c-accent) / 0.18);
             "
             aria-hidden="true"
          >
@@ -2778,29 +3491,29 @@
             >
                <path
                   d="M32 8c4.2 0 7.2 4.6 7.2 10.2 0 1.1-.1 2.1-.4 3.1 2.9-3 7.9-3.8 11.4-1.9 3.2 1.7 4.6 5.7 3.1 9.2-1.5 3.5-5.5 5.7-9.4 5.1 3.6 2.3 5.6 6.8 4.3 10.5-1.3 3.7-5.4 5.9-9.4 5-3.2-.8-5.8-3.2-7.2-6.3-1.4 3.1-4 5.5-7.2 6.3-4 .9-8.1-1.3-9.4-5-1.3-3.7.7-8.2 4.3-10.5-3.9.6-7.9-1.6-9.4-5.1-1.5-3.5-.1-7.5 3.1-9.2 3.5-1.9 8.5-1.1 11.4 1.9-.3-1-.4-2-.4-3.1C24.8 12.6 27.8 8 32 8Z"
-                  fill="rgba(233, 30, 140, 0.22)"
+                  fill="rgba(76, 143, 168, 0.22)"
                />
                <path
                   d="M32 16c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6 2.7-6 6-6Z"
-                  fill="#f8fafc"
+                  fill="#b07d5a"
                   opacity="0.92"
                />
-               <circle cx="32" cy="22" r="3" fill="#e91e8c" />
+               <circle cx="32" cy="22" r="3" fill="#4c8fa8" />
                <path
                   d="M32 28v18"
-                  stroke="#7c3aed"
+                  stroke="#b07d5a"
                   stroke-width="4"
                   stroke-linecap="round"
                />
                <path
                   d="M32 37c-4.4-2.2-8.2-1.7-11.4 1.4"
-                  stroke="#f8fafc"
+                  stroke="#3a748c"
                   stroke-width="3"
                   stroke-linecap="round"
                />
                <path
                   d="M32 40c4.8-2.8 8.7-2.2 11.8 1.8"
-                  stroke="#f8fafc"
+                  stroke="#3a748c"
                   stroke-width="3"
                   stroke-linecap="round"
                />
@@ -2839,32 +3552,32 @@
          aria-hidden="true"
       >
          <div
-            class="px-4 py-3 flex items-center justify-between border-b border-white/10"
+            class="px-4 py-3 flex items-center justify-between border-b border-brand-sand"
             style="
                background: linear-gradient(
                   135deg,
-                  rgba(233, 30, 140, 0.2),
-                  rgba(124, 58, 237, 0.2)
+                  rgb(var(--c-accent) / 0.2),
+                  rgb(var(--c-caramel) / 0.2)
                );
             "
          >
             <div class="flex items-center gap-2.5">
                <span
-                  class="w-2.5 h-2.5 rounded-full bg-brand-pink animate-pulse"
+                  class="w-2.5 h-2.5 rounded-full bg-brand-blue animate-pulse"
                   aria-hidden="true"
                ></span>
                <div>
-                  <h4 class="text-white font-bold text-sm">
+                  <h4 class="text-brand-ink font-bold text-sm">
                      Ask About Ishtiak
                   </h4>
-                  <p class="text-slate-400 text-[11px]">
+                  <p class="text-brand-cocoa text-[11px]">
                      Portfolio Assistant • Online
                   </p>
                </div>
             </div>
             <button
                id="chatbot-close"
-               class="text-slate-400 hover:text-white text-lg leading-none"
+               class="text-brand-cocoa hover:text-brand-blue-deep text-lg leading-none"
                type="button"
                aria-label="Close chat"
             >
@@ -2888,7 +3601,7 @@
          </div>
 
          <div
-            class="px-3 py-2 flex flex-wrap gap-1.5 border-t border-white/5 bg-black/20"
+            class="px-3 py-2 flex flex-wrap gap-1.5 border-t border-brand-sand/70 bg-brand-cream-alt/70"
             aria-label="Suggested questions"
          >
             <button
@@ -2942,7 +3655,7 @@
             </button>
          </div>
 
-         <form id="chat-form" class="p-3 border-t border-white/10 flex gap-2">
+         <form id="chat-form" class="p-3 border-t border-brand-sand flex gap-2">
             <input
                type="text"
                id="chat-input"
@@ -2954,8 +3667,8 @@
             />
             <button
                type="submit"
-               class="px-4 py-2 rounded-xl font-semibold text-white text-sm"
-               style="background: linear-gradient(135deg, #e91e8c, #a21caf)"
+               class="px-4 py-2 rounded-xl font-semibold text-brand-on-accent text-sm transition hover:brightness-105"
+               style="background: linear-gradient(135deg, #9fd3e6, #d7edf5)"
             >
                Send
             </button>
@@ -3194,7 +3907,7 @@
                q.includes("profile") ||
                q.includes("link")
             ) {
-               return "You can check out his profiles here:<br>🐙 <a href='https://github.com/oxishtiak' target='_blank' rel='noopener noreferrer' class='underline text-brand-pink'>GitHub (oxishtiak)</a><br>💼 <a href='https://www.linkedin.com/in/ishtiak-ahmed-sabbir-6237a1329/' target='_blank' rel='noopener noreferrer' class='underline text-brand-pink'>LinkedIn Profile</a>";
+               return "You can check out his profiles here:<br>🐙 <a href='https://github.com/oxishtiak' target='_blank' rel='noopener noreferrer' class='underline text-brand-blue-deep'>GitHub (oxishtiak)</a><br>💼 <a href='https://www.linkedin.com/in/ishtiak-ahmed-sabbir-6237a1329/' target='_blank' rel='noopener noreferrer' class='underline text-brand-blue-deep'>LinkedIn Profile</a>";
             }
             if (
                q.includes("cv") ||
@@ -3340,6 +4053,139 @@
                closeCertModal();
             }
          });
+      </script>
+
+      <!-- Theme interactions: scroll progress, glass nav, and reveal-on-scroll -->
+      <script>
+         (() => {
+            const progress = document.getElementById("scroll-progress");
+            const nav = document.querySelector("nav");
+            const prefersReduced = window.matchMedia(
+               "(prefers-reduced-motion: reduce)",
+            ).matches;
+
+            const updateScrollUI = () => {
+               const maxScroll =
+                  document.documentElement.scrollHeight - window.innerHeight;
+               const percent =
+                  maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+
+               if (progress) progress.style.width = `${percent}%`;
+               if (nav) nav.classList.toggle("nav-scrolled", window.scrollY > 24);
+            };
+
+            window.addEventListener("scroll", updateScrollUI, {
+               passive: true,
+            });
+            updateScrollUI();
+
+            if (
+               !prefersReduced &&
+               "IntersectionObserver" in window
+            ) {
+               const targets = document.querySelectorAll(
+                  "section:not(#home) > *, footer > *",
+               );
+
+               const observer = new IntersectionObserver(
+                  (entries) => {
+                     entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                     });
+                  },
+                  {
+                     threshold: 0.12,
+                     rootMargin: "0px 0px -48px 0px",
+                  },
+               );
+
+               targets.forEach((element, index) => {
+                  element.classList.add("reveal");
+                  element.style.setProperty(
+                     "--reveal-delay",
+                     `${Math.min(index, 5) * 60}ms`,
+                  );
+                  observer.observe(element);
+               });
+            }
+         })();
+      </script>
+
+      <!-- Light / dark theme controller (system default, manual override) -->
+      <script>
+         (() => {
+            const root = document.documentElement;
+            const toggle = document.getElementById("theme-toggle");
+            const media = window.matchMedia("(prefers-color-scheme: dark)");
+            const meta = document.querySelector('meta[name="theme-color"]');
+            const STORAGE_KEY = "theme";
+            const THEME_COLORS = { light: "#fbf5ea", dark: "#17120f" };
+
+            const getStoredTheme = () => {
+               try {
+                  return localStorage.getItem(STORAGE_KEY);
+               } catch (error) {
+                  return null;
+               }
+            };
+
+            const storeTheme = (value) => {
+               try {
+                  localStorage.setItem(STORAGE_KEY, value);
+               } catch (error) {
+                  /* ignore unavailable storage */
+               }
+            };
+
+            const applyTheme = (isDark, persist = false) => {
+               root.classList.toggle("dark", isDark);
+               root.dataset.theme = isDark ? "dark" : "light";
+
+               if (meta) {
+                  meta.setAttribute(
+                     "content",
+                     isDark ? THEME_COLORS.dark : THEME_COLORS.light,
+                  );
+               }
+
+               if (toggle) {
+                  const label = isDark
+                     ? "Switch to light theme"
+                     : "Switch to dark theme";
+                  toggle.setAttribute("aria-pressed", String(isDark));
+                  toggle.setAttribute("aria-label", label);
+                  toggle.setAttribute("title", label);
+               }
+
+               if (persist) storeTheme(isDark ? "dark" : "light");
+            };
+
+            // The head script already applied the correct theme before paint;
+            // this syncs the button label and meta colour with that state.
+            applyTheme(root.classList.contains("dark"));
+
+            toggle?.addEventListener("click", () => {
+               const next = !root.classList.contains("dark");
+               const reduceMotion = window.matchMedia(
+                  "(prefers-reduced-motion: reduce)",
+               ).matches;
+
+               if (document.startViewTransition && !reduceMotion) {
+                  document.startViewTransition(() =>
+                     applyTheme(next, true),
+                  );
+               } else {
+                  applyTheme(next, true);
+               }
+            });
+
+            // Follow the OS only while the visitor has not made a choice.
+            media.addEventListener("change", (event) => {
+               if (!getStoredTheme()) applyTheme(event.matches);
+            });
+         })();
       </script>
    </body>
 </html>
