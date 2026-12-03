@@ -2882,7 +2882,8 @@
             <div class="chat-msg bot">
                Hi! 👋 I'm Ishtiak's virtual assistant. Ask me anything about his
                <strong>projects</strong>, <strong>thesis</strong>,
-               <strong>skills</strong>, or <strong>contact details</strong>!
+               <strong>certifications</strong>, <strong>achievements</strong>,
+               or <strong>contact details</strong>!
             </div>
          </div>
 
@@ -2910,6 +2911,27 @@
                data-q="Show recent projects"
             >
                🚀 Projects
+            </button>
+            <button
+               type="button"
+               class="chat-chip"
+               data-q="What awards have you received?"
+            >
+               🏆 Awards
+            </button>
+            <button
+               type="button"
+               class="chat-chip"
+               data-q="Tell me about your certifications"
+            >
+               📜 Certifications
+            </button>
+            <button
+               type="button"
+               class="chat-chip"
+               data-q="What extracurricular activities are you involved in?"
+            >
+               🤝 Activities
             </button>
             <button
                type="button"
@@ -3096,6 +3118,34 @@
                return "Ishtiak's Final Year Thesis is <strong>Multi-Issue Detection from Bangla Customer Complaints</strong>. He built a multilabel classifier on a novel 4,082-sample, 8-category dataset using <strong>Python, BanglaBERT, and XLM-RoBERTa</strong>.";
             }
             if (
+               q.includes("cert") ||
+               q.includes("credential") ||
+               q.includes("course") ||
+               q.includes("microsoft office") ||
+               q.includes("bteb") ||
+               q.includes("hp life")
+            ) {
+               return "Ishtiak's certifications include:<br>• <strong>Data Science &amp; Analytics</strong> — HP LIFE<br>• <strong>AI for Beginners</strong> — HP LIFE<br>• <strong>Deep Learning and Reinforcement Learning</strong> — IBM (Coursera)<br>• <strong>Machine Learning with Python</strong> — IBM (Coursera)<br>• <strong>Python Basics</strong> — University of Michigan (Coursera)<br>• <strong>Data Science Math Skills</strong> — Duke University (Coursera)<br>• <strong>Microsoft Office Application (6 Months)</strong> — Bangladesh Technical Education Board (BTEB)<br>• <strong>Hands-on Data Science: A Complete Data Science Bootcamp</strong> — University of Asia Pacific.";
+            }
+            if (
+               q.includes("award") ||
+               q.includes("achievement") ||
+               q.includes("vice chancellor")
+            ) {
+               return "Ishtiak received the <strong>Vice Chancellor Award seven times</strong> for consistent academic excellence at the <strong>University of Asia Pacific (UAP)</strong>.";
+            }
+            if (
+               q.includes("extracurricular") ||
+               q.includes("volunteer") ||
+               q.includes("voluntary") ||
+               q.includes("leadership") ||
+               q.includes("hackathon") ||
+               q.includes("ideathon") ||
+               q.includes("student progress")
+            ) {
+               return "Ishtiak has participated in voluntary work as a <strong>Volunteer with the Association for Student Progress</strong>. He is also an active participant in university <strong>Hackathons and Ideathons</strong>.";
+            }
+            if (
                q.includes("planet") ||
                q.includes("3d") ||
                q.includes("three") ||
@@ -3180,7 +3230,7 @@
             ) {
                return "<strong>Ishtiak Ahmed Sabbir</strong> is a CSE graduate from UAP (CGPA 3.95), passionate about full-stack software development, interactive 3D web apps, and Bangla NLP research.";
             }
-            return "That's a great question! You can ask me about Ishtiak's <strong>Thesis, Projects, Skills, Experience, Education, GitHub/LinkedIn, CV,</strong> or <strong>Contact Info</strong>—or send him a message using the form below!";
+            return "That's a great question! You can ask me about Ishtiak's <strong>Thesis, Projects, Skills, Experience, Education, Awards, Certifications, Activities, GitHub/LinkedIn, CV,</strong> or <strong>Contact Info</strong>—or send him a message using the form below!";
          };
 
          const appendChatMessage = (text, sender) => {
